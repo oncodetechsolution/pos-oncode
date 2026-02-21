@@ -1,0 +1,190 @@
+/* public/admin/requests.css */
+/* A professional, unified style for the Admin Tenant Requests page. */
+
+/* --- Main Page Container & Background --- */
+body {
+    background-color: #F7F9FB; /* Neutral Light Gray background */
+}
+.admin-requests-container {
+    max-width: 1100px;
+    margin: 25px auto;
+    padding: 0 15px;
+}
+
+/* --- Page Title --- */
+.page-title {
+    font-size: 24px;
+    font-weight: 700;
+    color: #2E2E2E; /* Dark Charcoal */
+    margin: 0 0 25px 0;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #e0e6ed;
+}
+
+/* --- Main Table Container Card --- */
+.requests-table {
+    background-color: #FFFFFF;
+    padding: 25px 30px;
+    border-radius: 8px;
+    border: 1px solid #EDEFF2;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+    margin-bottom: 30px;
+}
+
+.section-title {
+    margin: 0 0 20px 0;
+    font-size: 18px;
+    font-weight: 600;
+    color: #2E2E2E;
+}
+
+/* --- Data Table Styling --- */
+.requests-table table {
+    width: 100%;
+    border-collapse: collapse;
+}
+.requests-table thead tr {
+    background-color: #E8F1FA; /* Secondary Light Blue */
+}
+.requests-table th {
+    color: #0F4C81; /* Primary Navy Blue Text */
+    padding: 12px 15px;
+    text-align: left;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+.requests-table tbody tr {
+    border-bottom: 1px solid #EDEFF2;
+}
+.requests-table tbody tr:last-child {
+    border-bottom: none;
+}
+/* Striped Rows */
+.requests-table tbody tr:nth-of-type(even) {
+    background-color: #F7F9FB;
+}
+.requests-table tbody tr:hover {
+    background-color: #f0f5ff; /* Light blue on hover */
+}
+.requests-table td {
+    padding: 12px 15px; /* Refined, professional padding */
+    font-size: 14px;
+    color: #555;
+    vertical-align: middle;
+}
+.requests-table td[colspan="4"] {
+    text-align: center;
+    padding: 25px;
+    color: #6c757d;
+}
+
+/* --- Action Buttons --- */
+.btn-approve,
+.btn-reject {
+    padding: 6px 14px;
+    font-size: 13px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-right: 8px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+.btn-approve {
+    background-color: #00B388; /* Accent Green */
+    color: #fff;
+}
+.btn-approve:hover {
+    background-color: #008f6c;
+}
+.btn-reject {
+    background-color: #D9534F; /* Professional Red */
+    color: #fff;
+}
+.btn-reject:hover {
+    background-color: #c9302c;
+}
+
+/* --- Alerts --- */
+.alert {
+    padding: 12px 18px;
+    border-radius: 6px;
+    margin-bottom: 20px;
+    font-weight: 500;
+}
+.alert-success {
+    background-color: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+.alert-danger, .alert-error {
+    background-color: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c2c7;
+}
+
+/* --- Mobile Responsiveness --- */
+@media (max-width: 768px) {
+    .admin-requests-container {
+        padding: 15px;
+    }
+    .requests-table {
+        padding: 15px;
+        overflow-x: auto; /* Make table container scrollable */
+    }
+    .requests-table table {
+        min-width: 600px; /* Force table to have a minimum width */
+    }
+}
+/* public/admin/requests.css */
+
+/* ... your existing styles for requests.css ... */
+
+/* ✅ NEW STYLES: For status badges */
+.status-badge {
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #fff;
+    text-transform: capitalize;
+}
+
+.status-badge.status-paid {
+    background-color: #28a745; /* Green */
+}
+
+.status-badge.status-pending {
+    background-color: #ffc107; /* Yellow */
+    color: #212529;
+}
+
+.status-badge.status-none {
+    background-color: #6c757d; /* Gray */
+}
+
+/* ✅ NEW STYLES: For the "View Slip" button */
+.btn-view-slip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 12px;
+    background-color: #0d6efd; /* Blue */
+    color: white;
+    border: none;
+    border-radius: 5px;
+    text-decoration: none;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.btn-view-slip i {
+    font-size: 12px;
+}
+
+.btn-view-slip:hover {
+    background-color: #0b5ed7; /* Darker Blue */
+}

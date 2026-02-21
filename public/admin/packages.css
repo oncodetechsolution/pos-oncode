@@ -1,0 +1,512 @@
+/*
+ * Professional Stylesheet for Admin Package Management
+ *
+ * This stylesheet implements the requested design changes for a cleaner,
+ * more professional user interface.
+ */
+
+/* =================================================================== */
+/* Base & Page Layout
+/* =================================================================== */
+
+.packages-container {
+    padding: 2rem;
+    background-color: #F7F9FB;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+.packages-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    border-bottom: 1px solid #E8F1FA;
+    padding-bottom: 1rem;
+}
+
+
+ 
+.packages-header h1 {
+    font-size: 24px;
+    font-weight: 700;
+    color: #2E2E2E;
+    margin: 0 0 25px 0;
+    /* padding-bottom: 15px; */
+   
+}
+.no-packages-found {
+    text-align: center;
+    color: #2E2E2E;
+    font-size: 1.1rem;
+    padding: 3rem;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+/* =================================================================== */
+/* General Buttons & Alerts
+/* =================================================================== */
+
+.btn {
+    padding: 0.55rem 1.1rem !important; /* Reduced padding */
+    border: 1px solid transparent !important;
+    border-radius: 6px !important;
+    font-size: 0.9rem !important; /* Reduced font size */
+    font-weight: 500 !important;
+    cursor: pointer !important;
+    transition: all 0.2s ease !important;
+    text-decoration: none !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 0.5rem !important;
+    line-height: 1.5 !important;
+}
+
+.btn-primary {
+    background-color: #0056D2; /* Changed color */
+    color: #FFFFFF;
+}
+
+.btn-primary:hover {
+    background-color: #00419e; /* Darker shade for hover */
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0, 86, 210, 0.2);
+}
+
+.btn-secondary {
+    background-color: #f1f3f5 !important; /* Lighter, neutral background */
+    color: #495057 !important;
+    border-color: #dee2e6 !important;
+    font-size: 1rem !important;
+
+    
+}
+
+.btn-secondary:hover {
+    background-color: #e9ecef !important;
+    border-color: #ced4da !important;
+}
+
+.alert {
+    padding: 1rem;
+    margin-bottom: 1.5rem;
+    border-radius: 6px;
+    border-width: 1px;
+    border-style: solid;
+}
+
+.alert-success { 
+    background-color: #e6f7f2; 
+    border-color: #00B388; 
+    color: #00664d; 
+}
+.alert-danger { 
+    background-color: #fce8e8;
+    border-color: #e03131; 
+    color: #b32222; 
+}
+
+
+/* =================================================================== */
+/* Package Cards
+/* =================================================================== */
+
+.packages-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 4 cards per row */
+    gap: 1.5rem;
+}
+
+.package-card {
+    background-color: #FFFFFF;
+    border-radius: 8px !important;
+    border: 1px solid #E8F1FA;
+    box-shadow: 0 4px 15px rgba(15, 76, 129, 0.08);
+    display: flex;
+    flex-direction: column; /* Key for uniform height */
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.package-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(15, 76, 129, 0.12);
+}
+
+.card-header {
+    background-color: #0056D2; /* Changed color */
+    color: #FFFFFF;
+    padding: 0.8rem 1.25rem; /* Adjusted padding */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top-left-radius: 8px !important;
+    border-top-right-radius: 8px !important;
+}
+
+.card-header h3 {
+    margin: 0;
+    font-size: 1.1rem; /* Reduced font size */
+    font-weight: 600;
+}
+
+.package-type {
+    background-color: rgba(255, 255, 255, 0.15);
+    padding: 0.2rem 0.6rem;
+    border-radius: 12px;
+    font-size: 0.75rem; /* Reduced font size */
+    font-weight: 500;
+}
+
+.card-price {
+    font-size: 2.25rem; /* Reduced font size */
+    font-weight: 700;
+    color: #2E2E2E;
+    text-align: center;
+    padding: 1.25rem 0;
+    border-bottom: 1px solid #E8F1FA;
+}
+
+.card-price sup { 
+    font-size: 1.25rem; 
+    top: -0.8em; 
+}
+
+.card-features {
+    padding: 1.25rem;
+    flex-grow: 1; /* Key for uniform height */
+    display: flex;
+    flex-direction: column;
+}
+
+.card-features h4 {
+    margin-top: 0;
+    margin-bottom: 0.8rem;
+    color: #0056D2;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.card-features ul {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1rem 0;
+    /* This ensures long permission lists don't break the layout */
+    max-height: 140px;
+    overflow-y: auto;
+}
+
+.card-features li {
+    margin-bottom: 0.5rem; /* Reduced margin */
+    color: #2E2E2E;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.85rem; /* Reduced font size */
+}
+
+.card-features li .fa-check-circle { 
+    color: #00B388; 
+}
+.card-features li .fa-times-circle { 
+    color: #e03131; 
+}
+
+.role-admin-info {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: auto; /* Pushes to the bottom */
+    padding-top: 1rem;
+    border-top: 1px solid #E8F1FA;
+    color: #2E2E2E;
+    font-size: 0.85rem;
+}
+
+.role-admin-info .fa-users-cog { 
+    color: #0056D2; 
+}
+
+.card-actions {
+    padding: 1rem 1.5rem;
+    background-color: #F7F9FB;
+    display: flex;
+    justify-content: center;
+    border-bottom-left-radius: 8px !important;
+    border-bottom-right-radius: 8px !important;
+}
+
+.card-actions .btn-primary {
+    width: 90%; /* Set width */
+}
+
+/* Responsive Grid for Cards */
+@media (max-width: 1200px) {
+    .packages-grid { 
+        grid-template-columns: repeat(3, 1fr); 
+    }
+}
+@media (max-width: 992px) {
+    .packages-grid { 
+        grid-template-columns: repeat(2, 1fr); 
+    }
+}
+@media (max-width: 768px) {
+    .packages-grid { 
+        grid-template-columns: 1fr; 
+    }
+}
+
+
+/* =================================================================== */
+/* Modals
+/* =================================================================== */
+
+.modal-overlay { 
+    position: fixed; 
+    top: 0; 
+    left: 0; 
+    width: 100%; 
+    height: 100%; 
+    background-color: rgba(46, 46, 46, 0.6); 
+    display: none; 
+    align-items: center; 
+    justify-content: center; 
+    z-index: 1050; 
+    opacity: 0; 
+    transition: opacity 0.2s ease-in-out; 
+}
+.modal-overlay.active { 
+    display: flex; 
+    opacity: 1; 
+}
+
+.modal-content { 
+    background-color: #FFFFFF; 
+    border-radius: 8px; 
+    width: 90%; 
+    max-width: 700px; 
+    max-height: 90vh; 
+    display: flex; 
+    flex-direction: column; 
+    transform: scale(0.95); 
+    transition: transform 0.2s ease-in-out; 
+    overflow: hidden; 
+}
+.modal-overlay.active .modal-content { 
+    transform: scale(1); 
+}
+
+.modal-header {
+    padding: 1rem 1.5rem; /* Adjusted padding */
+    border-bottom: 1px solid #E8F1FA;
+    flex-shrink: 0;
+    display: flex; /* Key for 'X' alignment */
+    justify-content: space-between; /* Key for 'X' alignment */
+    align-items: center; /* Key for 'X' alignment */
+}
+
+.modal-header h2 {
+    margin: 0;
+    color: #2E2E2E;
+    font-size: 1.2rem; /* Reduced font size */
+    font-weight: 600;
+}
+
+.close-modal {
+    background: none;
+    border: none;
+    font-size: 1.5rem; /* Adjusted size */
+    cursor: pointer;
+    color: #868e96;
+    padding: 0;
+    line-height: 1;
+    transition: color 0.2s ease;
+}
+.close-modal:hover { 
+    color: #2E2E2E; 
+}
+
+.modal-content > form { 
+    display: flex; 
+    flex-direction: column; 
+    flex-grow: 1; 
+    overflow: hidden; 
+}
+.modal-body { 
+    padding: 1.5rem; 
+    overflow-y: auto; 
+    flex-grow: 1; 
+}
+.modal-footer { 
+    padding: 1rem 1.5rem; 
+    border-top: 1px solid #E8F1FA; 
+    background-color: #F7F9FB; 
+    flex-shrink: 0; display: flex; 
+    justify-content: flex-end; 
+    gap: 0.75rem; 
+}
+
+
+/* =================================================================== */
+/* Modal Forms
+/* =================================================================== */
+
+.form-row { 
+    display: flex; 
+    flex-wrap: wrap; 
+    gap: 1.5rem; 
+    margin-bottom: 1.5rem; 
+}
+.form-group { 
+    flex: 1; 
+    display: flex; 
+    flex-direction: column; 
+    min-width: 250px; 
+}
+.form-group:last-child { 
+    margin-bottom: 0; 
+}
+.form-group label { 
+    margin-bottom: 0.5rem; 
+    font-weight: 500; 
+    color: #2E2E2E; 
+    font-size: 0.9rem; 
+}
+.form-group input, .form-group select { 
+    width: 100%; 
+    padding: 0.65rem; 
+    border: 1px solid #ced4da; 
+    border-radius: 5px; 
+    font-size: 0.9rem; 
+    box-sizing: border-box; 
+    transition: border-color 0.2s ease, box-shadow 0.2s ease; 
+}
+.form-group input:focus, .form-group select:focus { 
+    border-color: #0056D2; 
+    outline: 0; 
+    box-shadow: 0 0 0 0.2rem rgba(0, 86, 210, 0.25); 
+}
+.permissions-note { 
+    font-size: 0.85rem; 
+    color: #555; 
+    margin: -0.5rem 0 1rem 0; 
+}
+.permissions-grid { 
+    display: grid; 
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); 
+    gap: 1rem; 
+}
+.checkbox-label { 
+    display: flex; 
+    align-items: center; 
+    gap: 0.5rem; 
+    cursor: pointer; 
+    font-size: 0.9rem; 
+}
+.checkbox-label input[type="checkbox"] { 
+    width: auto; 
+    margin-right: 0.3rem; 
+}
+.error-text { 
+    color: #b32222; 
+    font-size: 0.8rem; 
+    margin-top: 0.25rem; 
+}
+
+/* =================================================================== */
+/* Custom Thin Scrollbar for Package Cards
+/* =================================================================== */
+
+/* For Webkit-based browsers (Chrome, Safari, Edge) */
+.card-features ul::-webkit-scrollbar {
+    width: 5px; /* Sets the width of the scrollbar */
+}
+
+.card-features ul::-webkit-scrollbar-track {
+    background: #f1f3f5; /* The background of the scrollbar track */
+    border-radius: 10px;
+}
+
+.card-features ul::-webkit-scrollbar-thumb {
+    background-color: #ced4da; /* The color of the draggable scroll handle */
+    border-radius: 10px;
+    border: 1px solid #f1f3f5;
+}
+
+.card-features ul::-webkit-scrollbar-thumb:hover {
+    background-color: #adb5bd; /* The color of the handle on hover */
+}
+
+/* For Firefox */
+.card-features ul {
+    scrollbar-width: thin; /* Makes scrollbar thin */
+    scrollbar-color: #ced4da #f1f3f5; /* thumb-color track-color */
+}
+
+/* ... (all existing styles from the previous answer) ... */
+
+/* ✅ ADD THESE NEW STYLES AT THE END OF THE FILE */
+
+.card-description {
+    padding: 0 1.25rem 1rem; /* Add some padding */
+    border-bottom: 1px solid #E8F1FA;
+}
+
+.card-description p {
+    margin: 0;
+    font-size: 0.85rem;
+    color: #555;
+    line-height: 1.5;
+    
+    /* This is the magic for truncating to 2 lines */
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;  
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Add a bit more space before the features if a description exists */
+.card-description + .card-features {
+    padding-top: 1rem;
+}
+
+/* Style for the currency symbol in the price */
+.card-price sup {
+    font-size: 1.2rem; /* Make it smaller than the price */
+    font-weight: 500;
+    color: #868e96;
+    top: -0.9em;
+    margin-right: 4px;
+}
+
+/* Make the whole card clickable */
+.package-card.view-plan-details {
+    cursor: pointer;
+}
+
+/* Add a specific style for the edit button inside the clickable card */
+.card-actions .btn-edit {
+    cursor: pointer;
+}
+
+/* Add styles for the textarea in modals */
+.form-group textarea {
+    width: 100%;
+    padding: 0.65rem;
+    border: 1px solid #ced4da;
+    border-radius: 5px;
+    font-size: 0.9rem;
+    box-sizing: border-box;
+    font-family: inherit;
+    resize: vertical;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-group textarea:focus {
+    border-color: #0056D2;
+    outline: 0;
+    box-shadow: 0 0 0 0.2rem rgba(0, 86, 210, 0.25);
+}

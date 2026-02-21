@@ -1,0 +1,231 @@
+/* public/css/subadmin.css */
+/* A professional, unified style for the Subadmin Management pages. */
+
+/* --- Main Page Container & Background --- */
+body {
+    background-color: #F7F9FB; /* Neutral Light Gray background */
+}
+.container {
+    max-width: 900px;
+    margin: 25px auto;
+    padding: 0 15px;
+}
+
+/* --- Page Header --- */
+.header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #e0e6ed;
+}
+.header-row h2, .header-row h3 {
+    font-size: 24px;
+    font-weight: 700;
+    color: #2E2E2E; /* Dark Charcoal */
+    margin: 0;
+}
+
+/* --- General Button Styling --- */
+.btn {
+    padding: 8px 18px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    border: 1px solid transparent;
+    transition: all 0.2s ease;
+}
+.btn-primary {
+    background-color: #0056D2; /* Royal Blue */
+    color: white;
+    border-color: #0056D2;
+}
+.btn-primary:hover {
+    background-color: #0F4C81;
+    border-color: #0F4C81;
+}
+
+/* --- Subadmin List Table (Unchanged) --- */
+.subadmin-table { width: 100%; border-collapse: collapse; background-color: #FFFFFF; border-radius: 8px; border: 1px solid #EDEFF2; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05); overflow: hidden; }
+.subadmin-table thead tr { background-color: #E8F1FA; }
+.subadmin-table th { color: #0F4C81; padding: 12px 15px; text-align: left; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+.subadmin-table tbody tr { border-bottom: 1px solid #EDEFF2; }
+.subadmin-table tbody tr:last-child { border-bottom: none; }
+.subadmin-table tbody tr:nth-of-type(even) { background-color: #F7F9FB; }
+.subadmin-table tbody tr:hover { background-color: #f0f5ff; }
+.subadmin-table td { padding: 12px 15px; font-size: 14px; color: #555; vertical-align: middle; }
+.btn-edit { background-color: #FFF4E5; color: #E65100; border-color: #ffecb3; }
+.btn-edit:hover { background-color: #f0ad4e; color: #FFFFFF; }
+.btn-delete { background-color: #fde8e7; color: #c9302c; border-color: #f5c6cb; }
+.btn-delete:hover { background-color: #D9534F; color: #FFFFFF; }
+
+/*
+================================================================================
+  REVISED SUBADMIN CREATE/EDIT FORM
+================================================================================
+*/
+.subadmin-form {
+    background-color: #FFFFFF;
+    padding: 30px;
+    border-radius: 8px;
+    border: 1px solid #EDEFF2;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    /* NEW: Add grid for two-column layout */
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px 30px; /* row-gap column-gap */
+}
+
+/* Make sections span both columns */
+.form-section-header, .form-section-full {
+    grid-column: 1 / -1; /* Span from the first to the last column */
+}
+
+.subadmin-form label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+    font-size: 13px;
+    color: #555;
+}
+
+.subadmin-form input[type="text"],
+.subadmin-form input[type="email"],
+.subadmin-form input[type="password"] {
+    width: 100%;
+    padding: 9px 12px;
+    border: 1px solid #ced4da;
+    border-radius: 6px;
+    font-size: 14px;
+    box-sizing: border-box;
+    transition: all 0.2s ease;
+    margin-bottom: 10px;
+    background-color: #F7F9FB;
+    border: 1px solid #EDEFF2;
+    color: #ccc;
+}
+
+.subadmin-form input::placeholder{
+    color:#ccc;
+    font-size: 0.9rem;
+}
+
+.subadmin-form input:focus {
+    outline: none;
+    border-color: #0056D2;
+    color: #2E2E2E;
+    box-shadow: 0 0 0 3px rgba(0, 86, 210, 0.15);
+}
+.subadmin-form small {
+    display: block;
+    margin-top: 5px; /* Add margin-top instead of margin-bottom on input */
+    font-size: 12px;
+    color: #00B388;
+}
+
+.subadmin-form h4 {
+    margin: 0 0 15px 0;
+    font-weight: 600;
+    font-size: 16px;
+    color: #2E2E2E;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #e0e6ed;
+}
+
+.checkbox-group {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 12px;
+}
+.checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #555;
+    background-color: #F7F9FB;
+    padding: 8px 12px;
+    border-radius: 6px;
+    border: 1px solid #EDEFF2;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+.checkbox-label:hover {
+    border-color: #bbd5f0;
+}
+.checkbox-label input[type="checkbox"]:checked + span {
+    font-weight: 600;
+    color: #0056D2;
+}
+
+#password-toggle-wrapper {
+    margin-top: 15px;
+}
+#password-toggle-wrapper label {
+    font-weight: 500;
+    color: #555;
+}
+
+/* Custom Checkbox Style */
+.checkbox-label input[type="checkbox"] {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 18px;
+    height: 18px;
+    border: 2px solid #ced4da;
+    border-radius: 4px;
+    cursor: pointer;
+    position: relative;
+    transition: all 0.2s ease;
+    flex-shrink: 0;
+}
+.checkbox-label input[type="checkbox"]:checked {
+    background-color: #0056D2;
+    border-color: #0056D2;
+}
+.checkbox-label input[type="checkbox"]:checked::after {
+    content: '✔';
+    color: #FFFFFF;
+    font-size: 12px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+/*
+================================================================================
+  END OF REVISED FORM SECTION
+================================================================================
+*/
+
+/* --- Alerts (Unchanged) --- */
+.alert { padding: 12px 18px; border-radius: 6px; margin-bottom: 20px; font-weight: 500; }
+.alert-success { background-color: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+.alert-error { background-color: #f8d7da; color: #721c24; border: 1px solid #f5c2c7; }
+
+/* --- Mobile Responsiveness --- */
+@media (max-width: 768px) {
+    .container { padding: 15px; }
+    .header-row { flex-direction: column; align-items: stretch; gap: 15px; }
+    .subadmin-form { grid-template-columns: 1fr; } /* Stack form columns on mobile */
+    .subadmin-table-wrapper { overflow-x: auto; }
+    .subadmin-table { min-width: 700px; }
+}
+
+.permission-info {
+    display: none; /* Hidden by default */
+    background-color: #e7f3fe;
+    border-left: 4px solid #2196F3;
+    padding: 10px;
+    margin-top: 15px;
+    font-size: 0.9em;
+    color: #333;
+}
+.checkbox-label.disabled span {
+    color: #aaa;
+    cursor: not-allowed;
+}

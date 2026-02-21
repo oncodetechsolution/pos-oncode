@@ -1,0 +1,225 @@
+/* public/admin/dashboard.css */
+/* A professional, unified style for the Admin Dashboard page. */
+
+/* --- Main Page Container & Background --- */
+body {
+    background-color: #F7F9FB; /* Neutral Light Gray background */
+}
+.admin-dashboard-container {
+    padding: 25px;
+}
+
+/* --- Page Title --- */
+.page-title {
+    font-size: 24px;
+    font-weight: 700;
+    color: #2E2E2E; /* Dark Charcoal */
+    margin: 0 0 25px 0;
+}
+
+/* --- Stats Cards --- */
+.dashboard-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 25px;
+    margin-bottom: 30px;
+}
+.card {
+    background: #FFFFFF;
+    border-radius: 8px;
+    border: 1px solid #EDEFF2;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    display: flex;
+    padding: 20px;
+    align-items: center;
+    gap: 20px;
+    border-left: 5px solid; /* Use left border for color accent */
+    border-top: none; /* Remove old top border */
+}
+.card-top-border-blue { border-left-color: #0056D2; } /* Royal Blue */
+.card-top-border-yellow { border-left-color: #f0ad4e; } /* Professional Amber */
+.card-top-border-green { border-left-color: #00B388; } /* Accent Green */
+.card-top-border-purple { border-left-color: #5e548e; } /* Professional Purple */
+
+.card-icon {
+    color: #fff;
+    padding: 12px;
+    font-size: 20px;
+    border-radius: 50%; /* Circular icons */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 50px;
+    height: 50px;
+    flex-shrink: 0;
+}
+.card-details h3 {
+    font-size: 14px;
+    font-weight: 500;
+    color: #6c757d;
+    margin: 0 0 5px 0;
+}
+.card-details p {
+    font-size: 22px;
+    font-weight: 700;
+    color: #2E2E2E;
+    margin: 0;
+}
+.bg-blue { background-color: #0056D2; }
+.bg-yellow { background-color: #f0ad4e; }
+.bg-green { background-color: #00B388; }
+.bg-purple { background-color: #5e548e; }
+
+/* --- Main Content Grid (Chart & Summary) --- */
+.dashboard-upper-section {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 25px;
+    margin-bottom: 30px;
+}
+
+/* Common Card Style for Sections */
+.dashboard-chart, .dashboard-summary, .dashboard-table {
+    background: white;
+    border-radius: 8px;
+    border: 1px solid #EDEFF2;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    padding: 25px;
+}
+.section-title {
+    margin: 0 0 20px 0;
+    font-size: 18px;
+    font-weight: 600;
+    color: #2E2E2E;
+}
+
+/* Usage Circles in Summary */
+.usage-circles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: space-around;
+    margin-top: 10px;
+}
+.usage-item {
+    text-align: center;
+}
+.usage-item .circle {
+    position: relative;
+    width: 70px; /* Slightly larger */
+    height: 70px;
+}
+.usage-item .circle svg {
+    width: 70px;
+    height: 70px;
+    transform: rotate(-90deg);
+}
+.usage-item .circle circle {
+    fill: none;
+    stroke-width: 6; /* Thicker stroke */
+    r: 32; /* Adjusted radius */
+    cx: 35;
+    cy: 35;
+}
+.usage-item .circle circle:first-child {
+    stroke: #e9ecef; /* Lighter background stroke */
+}
+/* .usage-item .circle circle:last-child {
+    stroke: #0056D2;  */
+    /* Royal Blue */
+    /* stroke-dasharray: 201; */
+     /* 2 * PI * 32 */
+    /* stroke-dashoffset: 201; */
+    /* transition: stroke-dashoffset 0.8s ease-out;
+} */
+
+/* This is the NEW, updated rule */
+.usage-item .circle circle:last-child {
+    stroke: #5e548e; /* ✅ UPDATED: Professional Purple */
+    stroke-dasharray: 201; /* 2 * PI * 32 */
+    stroke-dashoffset: 201;
+    transition: stroke-dashoffset 0.8s ease-out;
+}
+
+.usage-item .circle .percentage {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    font-size: 12px;
+    transform: translate(-50%, -50%);
+    font-weight: 600;
+    color: #2E2E2E;
+}
+.tenant-label {
+    display: block;
+    margin-top: 8px;
+    font-size: 13px;
+    color: #555;
+}
+
+/* --- Tenant Request Table --- */
+.dashboard-table table {
+    width: 100%;
+    border-collapse: collapse;
+}
+.dashboard-table thead tr {
+    background-color: #E8F1FA; /* Secondary Light Blue */
+}
+.dashboard-table th {
+    color: #0F4C81; /* Primary Navy Blue Text */
+    padding: 12px 15px;
+    text-align: left;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+.dashboard-table tbody tr {
+    border-bottom: 1px solid #EDEFF2;
+}
+.dashboard-table tbody tr:last-child {
+    border-bottom: none;
+}
+.dashboard-table tbody tr:nth-of-type(even) {
+    background-color: #F7F9FB; /* Striped rows */
+}
+.dashboard-table tbody tr:hover {
+    background-color: #f0f5ff;
+}
+.dashboard-table td {
+    padding: 12px 15px; /* Refined padding */
+    font-size: 14px;
+    color: #555;
+    vertical-align: middle;
+}
+.badge {
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+.badge.pending { background: #FFF4E5; color: #E65100; }
+.badge.approved { background: #d4f8ef; color: #008765; }
+.badge.rejected { background: #fde8e7; color: #c9302c; }
+
+/* --- Mobile Responsiveness --- */
+@media (max-width: 992px) {
+    .dashboard-upper-section {
+        grid-template-columns: 1fr;
+    }
+}
+@media (max-width: 768px) {
+    .admin-dashboard-container {
+        padding: 15px;
+    }
+    .dashboard-cards {
+        grid-template-columns: 1fr;
+    }
+    .dashboard-table {
+        overflow-x: auto;
+    }
+    .dashboard-table table {
+        min-width: 600px;
+    }
+}

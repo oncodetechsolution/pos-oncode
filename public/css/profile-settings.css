@@ -1,0 +1,194 @@
+/* public/css/profile-settings.css */
+/* A professional, unified style for all Settings pages. */
+
+/* --- Main Page Container & Background --- */
+body {
+    background-color: #F7F9FB; /* Neutral Light Gray background */
+}
+
+/* --- Main Settings Container --- */
+.settings-container {
+    display: flex;
+    max-width: 1000px;
+    margin: 25px auto;
+    background-color: #FFFFFF;
+    border: 1px solid #EDEFF2;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+}
+
+/* --- Settings Sidebar --- */
+.sidebar1 {
+    width: 220px;
+    background-color: #f8f9fa; /* A slightly off-white gray */
+    border-right: 1px solid #EDEFF2;
+}
+.sidebar1 .nav-link {
+    color: #495057;
+    font-weight: 500;
+    font-size: 15px;
+    padding: 12px 20px;
+    border-radius: 0;
+    border-left: 3px solid transparent;
+    transition: all 0.2s ease;
+}
+.sidebar1 .nav-link:hover {
+    background-color: #E8F1FA; /* Light Blue on hover */
+    color: #0F4C81;
+}
+.sidebar1 .nav-link.active {
+    background-color: #FFFFFF;
+    color: #0056D2; /* Royal Blue for active text */
+    font-weight: 600;
+    border-left-color: #0056D2;
+}
+.sidebar1 .nav-link i {
+    margin-right: 10px;
+    width: 20px;
+    text-align: center;
+}
+
+/* --- Main Content Area --- */
+.content {
+    flex: 1;
+    padding: 30px;
+}
+.content h4 {
+    font-size: 20px;
+    font-weight: 700;
+    color: #2E2E2E; /* Dark Charcoal */
+}
+.content p.text-muted {
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+/* --- Form Elements --- */
+.form-label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+    font-size: 13px;
+    color: #555;
+}
+.form-control, .form-select {
+    width: 100%;
+    padding: 9px 12px;
+    border: 1px solid #ced4da;
+    border-radius: 6px;
+    font-size: 14px;
+    box-sizing: border-box;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.form-control:focus, .form-select:focus {
+    border-color: #0056D2;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(0, 86, 210, 0.15) !important;
+}
+
+/* Password Input with Icon */
+.password-wrapper {
+    position: relative;
+}
+.password-wrapper .form-control {
+    padding-right: 40px;
+}
+.password-wrapper i {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(calc(-50% + 10px)); /* Vertical center adjustment */
+    cursor: pointer;
+    color: #6c757d;
+}
+
+/* Profile Image */
+.profile-img {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #EDEFF2;
+    background-color: #FFFFFF; /* Ensure bg is white if image is transparent */
+}
+.profile-image-placeholder {
+    background-color: #e9ecef;
+    color: #adb5bd;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1rem;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+/* --- Buttons --- */
+.btn-primary {
+    background-color: #0056D2; /* Royal Blue */
+    border-color: #0056D2;
+    padding: 9px 20px;
+    font-weight: 600;
+    font-size: 14px;
+    transition: all 0.2s ease;
+}
+.btn-primary:hover {
+    background-color: #0F4C81;
+    border-color: #0F4C81;
+}
+.btn-success {
+    background-color: #00B388 !important; /* Accent Green */
+    border-color: #00B388 !important;
+    font-size: 14px !important;
+}
+.btn-success:hover {
+    background-color: #008f6c !important;
+    border-color: #008f6c !important;
+}
+
+/* --- Alerts --- */
+.alert {
+    padding: 12px 18px;
+    border-radius: 6px;
+    margin-bottom: 20px;
+    font-weight: 500;
+}
+.alert-success {
+    background-color: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+.alert-danger {
+    background-color: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c2c7;
+}
+
+/* --- Mobile Responsiveness --- */
+@media (max-width: 768px) {
+    .settings-container {
+        flex-direction: column;
+        margin: 15px;
+    }
+    .sidebar1 {
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid #EDEFF2;
+    }
+    .sidebar1 .nav {
+        flex-direction: row;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+    }
+    .sidebar1 .nav-link {
+        white-space: nowrap;
+        border-left: none;
+        border-bottom: 3px solid transparent;
+    }
+    .sidebar1 .nav-link.active {
+        border-bottom-color: #0056D2;
+    }
+    .content {
+        padding: 20px;
+    }
+}

@@ -1,0 +1,290 @@
+/* public/css/inventory-view.css */
+/* A professional, unified style for Inventory and Customer view pages. */
+
+/* --- Main Page Container & Background --- */
+body {
+    background-color: #F7F9FB; /* Neutral Light Gray background */
+}
+.inventory-view-container {
+    max-width: 900px;
+    margin: 25px auto;
+    padding: 0 15px; /* Add horizontal padding for mobile */
+}
+
+/* --- Navigation Header --- */
+.navigation {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+.left-nav {
+    display: flex;
+    align-items: center;
+    font-size: 14px;
+    font-weight: 500;
+}
+.breadcrumb, .breadcrumb-separator, .current-item {
+    text-decoration: none;
+    color: #6c757d;
+}
+.breadcrumb {
+    color: #0056D2; /* Royal Blue for links */
+    transition: color 0.2s ease;
+}
+.breadcrumb:hover {
+    color: #0F4C81;
+}
+.breadcrumb-separator {
+    margin: 0 8px;
+}
+.go-back {
+    font-size: 14px;
+    font-weight: 600;
+    color: #0056D2;
+    text-decoration: none;
+    padding: 8px 12px;
+    border-radius: 6px;
+    transition: background-color 0.2s ease;
+}
+.go-back:hover {
+    background-color: #E8F1FA;
+}
+
+/* --- Main Detail Card --- */
+.inventory-detail {
+    display: flex;
+    gap: 30px;
+    align-items: flex-start;
+    background-color: #FFFFFF;
+    padding: 30px;
+    border-radius: 8px;
+    border: 1px solid #EDEFF2;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+.left, .right {
+    flex: 1;
+}
+.left {
+    text-align: center;
+}
+.image-wrapper {
+    width: 180px;
+    height: 180px;
+    border-radius: 12px; /* Squircle shape */
+    overflow: hidden;
+    margin: 0 auto 20px auto;
+    background-color: #F7F9FB;
+    border: 1px solid #EDEFF2;
+}
+.image-wrapper img, .image-placeholder {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.image-placeholder {
+    color: #adb5bd;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 14px;
+    font-weight: bold;
+}
+.description {
+    color: #555;
+    font-size: 14px;
+    line-height: 1.6;
+}
+.description strong {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 16px;
+    color: #2E2E2E;
+}
+.divider {
+    width: 1px;
+    background-color: #e0e6ed;
+    align-self: stretch;
+}
+.right p {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    margin: 0 0 12px 0;
+    padding-bottom: 12px;
+    border-bottom: 1px dashed #e0e6ed;
+}
+.right p:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+.right p strong {
+    font-weight: 600;
+    color: #555;
+}
+
+/* --- Payment History Section --- */
+.payment-history-container {
+    margin-top: 30px;
+    background-color: #FFFFFF;
+    padding: 25px 30px;
+    border-radius: 8px;
+    border: 1px solid #EDEFF2;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+.table-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+.table-header h3 {
+    margin: 0;
+    color: #2E2E2E;
+    font-size: 18px;
+    font-weight: 600;
+}
+.filter-form {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+.filter-form select {
+    padding: 8px 12px;
+    border-radius: 6px;
+    border: 1px solid #ced4da;
+    font-size: 14px;
+    background-color: #FFFFFF;
+}
+.settlement-btn {
+    background-color: #0056D2;
+    color: white;
+    padding: 8px 16px;
+    font-size: 14px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    text-decoration: none;
+    font-weight: 600;
+    transition: background-color 0.2s ease;
+}
+.settlement-btn:hover {
+    background-color: #0F4C81;
+}
+
+/* Due Table Styling */
+.due-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+.due-table thead tr {
+    background-color: #E8F1FA;
+}
+.due-table th {
+    color: #0F4C81;
+    padding: 12px 15px;
+    text-align: left;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+.due-table tbody tr {
+    border-bottom: 1px solid #EDEFF2;
+}
+.due-table tbody tr:last-child {
+    border-bottom: none;
+}
+.due-table tbody tr:nth-of-type(even) {
+    background-color: #F7F9FB;
+}
+.due-table tbody tr:hover {
+    background-color: #f0f5ff;
+}
+.due-table td {
+    padding: 12px 15px; /* Refined padding */
+    font-size: 14px;
+    color: #555;
+    vertical-align: middle;
+}
+
+/* Status Badges */
+.status-badge {
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+.status-completed {
+    background-color: #d4f8ef;
+    color: #008765;
+}
+.status-pending {
+    background-color: #fffbe6;
+    color: #926f00;
+}
+
+/* --- Pagination --- */
+.pagination-container {
+    margin-top: 25px;
+    display: flex;
+    justify-content: flex-end;
+}
+.pagination {
+    display: flex;
+    padding-left: 0;
+    list-style: none;
+    margin: 0;
+}
+.page-item {
+    margin: 0 2px;
+}
+.page-link {
+    display: block;
+    padding: 0.5rem 0.9rem;
+    text-decoration: none;
+    color: #0056D2;
+    background-color: #fff;
+    border: 1px solid #dee2e6;
+    border-radius: 6px;
+    transition: all 0.2s ease;
+}
+.page-item:not(.active):not(.disabled) .page-link:hover {
+    background-color: #f8f9fa;
+}
+.page-item.active .page-link {
+    z-index: 3;
+    color: #fff;
+    background-color: #0056D2;
+    border-color: #0056D2;
+}
+.page-item.disabled .page-link {
+    color: #6c757d;
+    pointer-events: none;
+    background-color: #fff;
+}
+
+/* --- Mobile Responsiveness --- */
+@media (max-width: 768px) {
+    .inventory-detail {
+        flex-direction: column;
+        gap: 20px;
+    }
+    .divider {
+        width: 100%;
+        height: 1px;
+        margin: 0;
+    }
+    .payment-history-container {
+        overflow-x: auto;
+    }
+    .due-table {
+        min-width: 700px;
+    }
+}

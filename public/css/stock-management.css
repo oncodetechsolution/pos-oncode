@@ -1,0 +1,250 @@
+/* public/css/stock-management.css */
+/* A professional, unified style for the Stock Management page that works with Bootstrap. */
+
+/* --- Main Page Container & Background --- */
+body {
+    background-color: #F7F9FB; /* Neutral Light Gray background */
+}
+.container-fluid {
+    padding: 25px;
+}
+
+/* --- Page Title --- */
+h2.fw-bold {
+    font-size: 24px;
+    font-weight: 700;
+    color: #2E2E2E; /* Dark Charcoal */
+    margin: 0;
+}
+
+/* --- Summary Cards --- */
+.card.shadow-sm {
+    border: 1px solid #EDEFF2;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05) !important;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    height: 100%; /* Ensure cards in the same row are equal height */
+}
+.card.shadow-sm:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.07) !important;
+}
+.card-body {
+    padding: 20px;
+}
+.card-body h6.text-muted {
+    font-size: 14px;
+    font-weight: 500;
+    color: #6c757d !important;
+    margin-bottom: 12px;
+}
+.card-body h4.fw-bold {
+    font-size: 26px;
+    font-weight: 700;
+    color: #2E2E2E;
+    margin-bottom: 8px;
+}
+.card-body p {
+    font-size: 13px;
+    margin-bottom: 0;
+    color: #6c757d;
+}
+.card-body p span {
+    font-weight: 600;
+}
+
+/* --- Filters & Action Buttons --- */
+.form-control, .form-select {
+    border: 1px solid #ced4da;
+    border-radius: 6px;
+    padding: 8px 12px;
+    font-size: 14px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.form-control:focus, .form-select:focus {
+    border-color: #0056D2;
+    box-shadow: 0 0 0 3px rgba(0, 86, 210, 0.15) !important; /* !important to override Bootstrap */
+}
+.btn {
+    padding: 8px 18px;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 14px;
+    transition: all 0.2s ease;
+}
+.btn-primary {
+    background-color: #0056D2; /* Royal Blue */
+    border-color: #0056D2;
+}
+.btn-primary:hover {
+    background-color: #0F4C81;
+    border-color: #0F4C81;
+}
+.btn-outline-primary {
+    color: #0056D2;
+    border-color: #0056D2;
+}
+.btn-outline-primary:hover {
+    background-color: #0056D2;
+    color: #FFFFFF;
+}
+
+/* --- Main Data Tables --- */
+.table-responsive {
+    border: 1px solid #EDEFF2;
+    border-radius: 8px !important;
+    background-color: #FFFFFF;
+}
+.table {
+    margin-bottom: 0 !important;
+}
+.table thead {
+    background-color: #E8F1FA; /* Secondary Light Blue */
+}
+.table th {
+    color: #0F4C81; /* Primary Navy Blue Text */
+    padding: 12px 15px;
+    text-align: left;
+    font-size: 12px;
+    font-weight: 600 !important;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-bottom-width: 1px !important;
+}
+/* Striped Rows */
+.table-striped > tbody > tr:nth-of-type(odd) > * {
+    background-color: #FFFFFF;
+}
+.table-striped > tbody > tr:nth-of-type(even) > * {
+    background-color: #F7F9FB;
+}
+.table-hover > tbody > tr:hover > * {
+    background-color: #f0f5ff;
+}
+.table td {
+    padding: 10px 15px; /* Refined, professional padding */
+    font-size: 14px;
+    color: #555;
+    vertical-align: middle;
+    border-top: 1px solid #EDEFF2;
+}
+.text-primary.fw-medium {
+    color: #0056D2 !important;
+    font-weight: 600 !important;
+}
+
+/*
+================================================================================
+  FIX FOR TABLE IMAGES
+================================================================================
+*/
+.image-container {
+    width: 40px;
+    height: 40px;
+    overflow: hidden;
+    border-radius: 6px; /* Squircle shape */
+}
+.image-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.image-placeholder {
+    width: 100%;
+    height: 100%;
+    background-color: #e9ecef;
+    color: #adb5bd;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 9px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+/*
+================================================================================
+  END OF FIX
+================================================================================
+*/
+
+
+/* Status Badges */
+.badge {
+    padding: 6px 12px !important;
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    text-transform: uppercase;
+}
+.bg-success-subtle.text-success {
+    background-color: #d4f8ef !important;
+    color: #008765 !important;
+}
+.bg-warning-subtle.text-warning {
+    background-color: #FFF4E5 !important;
+    color: #E65100 !important;
+}
+.bg-danger-subtle.text-danger {
+    background-color: #fde8e7 !important;
+    color: #c9302c !important;
+}
+
+/* --- Stock Movement Section --- */
+.mt-3.mb-4 h4 {
+    font-size: 18px;
+    font-weight: 600;
+    color: #2E2E2E;
+}
+
+/* --- Modal Styling --- */
+.modal-content {
+    border: none;
+    border-radius: 8px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.25);
+}
+.modal-header {
+    padding: 20px 25px;
+    border-bottom: 1px solid #e0e6ed;
+}
+.modal-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: #2E2E2E;
+}
+.modal-body {
+    padding: 25px !important;
+}
+.modal-footer {
+    padding: 15px 25px;
+    background-color: #F7F9FB;
+    border-top: 1px solid #e0e6ed;
+    border-bottom-right-radius: 8px;
+    border-bottom-left-radius: 8px;
+}
+.modal-footer .btn-secondary {
+    background-color: #FFFFFF;
+    color: #495057;
+    border-color: #ced4da;
+}
+.modal-footer .btn-secondary:hover {
+    background-color: #f8f9fa;
+}
+
+/* --- DataTables Pagination --- */
+.dataTables_paginate .pagination {
+    margin: 0 !important;
+}
+.page-item .page-link {
+    border-radius: 6px !important;
+    margin: 0 2px;
+    border-color: #dee2e6;
+    color: #0056D2;
+    transition: all 0.2s ease;
+}
+.page-item.active .page-link {
+    background-color: #0056D2;
+    border-color: #0056D2;
+    color: #FFFFFF;
+}
+.page-item:not(.active) .page-link:hover {
+    background-color: #e9ecef;
+}

@@ -1,0 +1,178 @@
+/* public/css/transaction.css */
+/* A professional, unified style for the Transactions page that works with Bootstrap. */
+
+/* --- Main Page Container & Background --- */
+body {
+    background-color: #F7F9FB; /* Neutral Light Gray background */
+}
+.container-fluid {
+    padding: 25px;
+}
+
+/* --- Page Title --- */
+h2.fw-bold {
+    font-size: 24px;
+    font-weight: 700;
+    color: #2E2E2E; /* Dark Charcoal */
+    margin: 0;
+}
+
+/* --- Summary Cards --- */
+.card.shadow-sm {
+    border: 1px solid #EDEFF2;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05) !important;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    height: 100%; /* Ensure cards in the same row are equal height */
+}
+.card.shadow-sm:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.07) !important;
+}
+.card-body {
+    padding: 20px;
+}
+.card-body h6.text-muted {
+    font-size: 14px;
+    font-weight: 500;
+    color: #6c757d !important;
+    margin-bottom: 12px;
+}
+.card-body h4.fw-bold {
+    font-size: 26px;
+    font-weight: 700;
+    color: #2E2E2E;
+    margin-bottom: 8px;
+}
+.card-body p {
+    font-size: 13px;
+    margin-bottom: 0;
+    color: #6c757d;
+}
+/* Growth indicators */
+.card-body h5 {
+    font-size: 13px;
+    font-weight: 600;
+    color: #FFFFFF;
+    margin: 0;
+}
+.card-body div[style*="background:#94F188"] {
+    background-color: #00B388 !important; /* Accent Green */
+}
+.card-body div[style*="background:#FF0000"] {
+    background-color: #D9534F !important; /* Professional Red */
+}
+.card-body div[style*="background:#CFE2FF"] {
+    background-color: #0056D2 !important; /* Royal Blue */
+}
+
+/* --- Filters Bar --- */
+#filterForm {
+    background-color: #FFFFFF;
+    border-color: #EDEFF2 !important;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+}
+.form-control, .form-select {
+    border: 1px solid #ced4da;
+    border-radius: 6px;
+    padding: 8px 12px;
+    font-size: 14px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.form-control:focus, .form-select:focus {
+    border-color: #0056D2;
+    box-shadow: 0 0 0 3px rgba(0, 86, 210, 0.15) !important;
+}
+.form-label.fw-bold {
+    font-size: 14px;
+    font-weight: 500 !important;
+    color: #555;
+}
+
+/* --- Main Data Table --- */
+.table-responsive {
+    border-color: #EDEFF2 !important;
+    border-radius: 8px !important;
+    background-color: #FFFFFF;
+}
+.table {
+    margin-bottom: 0 !important;
+}
+.table thead {
+    background-color: #E8F1FA; /* Secondary Light Blue */
+}
+.table th {
+    color: #0F4C81; /* Primary Navy Blue Text */
+    padding: 12px 15px;
+    text-align: left;
+    font-size: 12px;
+    font-weight: 600 !important;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-bottom-width: 1px !important;
+}
+.table-hover > tbody > tr:hover > * {
+    background-color: #f0f5ff;
+}
+.table td {
+    padding: 12px 15px; /* Refined, professional padding */
+    font-size: 14px;
+    color: #555;
+    vertical-align: middle;
+    border-top: 1px solid #EDEFF2;
+}
+.text-primary.fw-medium {
+    color: #0056D2 !important;
+    font-weight: 600 !important;
+}
+.text-success.fw-semibold {
+    color: #00B388 !important; /* Accent Green */
+    font-weight: 600 !important;
+}
+.text-danger.fw-semibold {
+    color: #D9534F !important; /* Professional Red */
+    font-weight: 600 !important;
+}
+
+/* Status Badges */
+.badge {
+    padding: 6px 12px !important;
+    font-size: 11px !important;
+    font-weight: 600 !important;
+}
+.bg-success-subtle.text-success {
+    background-color: #d4f8ef !important;
+    color: #008765 !important;
+}
+.bg-warning-subtle.text-warning {
+    background-color: #FFF4E5 !important;
+    color: #E65100 !important;
+}
+.bg-danger-subtle.text-danger {
+    background-color: #fde8e7 !important;
+    color: #c9302c !important;
+}
+.bg-info-subtle.text-info {
+    background-color: #e0f2fe !important;
+    color: #026aa2 !important;
+}
+
+/* --- DataTables Pagination --- */
+.dataTables_paginate .pagination {
+    margin: 0 !important;
+}
+.page-item .page-link {
+    border-radius: 6px !important;
+    margin: 0 2px;
+    border-color: #dee2e6;
+    color: #0056D2;
+    transition: all 0.2s ease;
+}
+.page-item.active .page-link {
+    background-color: #0056D2;
+    border-color: #0056D2;
+    color: #FFFFFF;
+}
+.page-item:not(.active) .page-link:hover {
+    background-color: #e9ecef;
+}

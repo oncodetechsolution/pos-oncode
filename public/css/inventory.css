@@ -1,0 +1,302 @@
+/* public/css/inventory.css */
+/* A professional, unified style for Inventory and Customer Management pages. */
+
+/* --- Main Page Container & Background --- */
+body {
+    background-color: #F7F9FB; /* Neutral Light Gray background */
+}
+.inventory-container {
+    padding: 25px;
+}
+
+/* --- Page Title --- */
+.title {
+    font-size: 24px;
+    font-weight: 700;
+    color: #2E2E2E; /* Dark Charcoal */
+    margin: 0;
+}
+
+/* --- Top Bar / Action Bar --- */
+.top-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    justify-content: flex-end; /* Align all buttons to the right */
+}
+
+/* --- General Button Styling --- */
+.btn {
+    padding: 8px 16px;
+    border: 1px solid #ced4da;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background-color: #FFFFFF;
+    color: #343a40;
+    transition: all 0.2s ease;
+}
+.btn:hover {
+    border-color: #adb5bd;
+    background-color: #f8f9fa;
+}
+
+.delete-btn {
+    background-color: #fde8e7;
+    color: #c9302c;
+    border-color: #f5c6cb;
+}
+.delete-btn:hover {
+    background-color: #D9534F; /* Solid Red on hover */
+    color: #FFFFFF;
+    border-color: #D9534F;
+}
+.export-toggle {
+    background-color: #d4f8ef;
+    color: #008765;
+    border-color: #a3e9d8;
+}
+.export-toggle:hover {
+    background-color: #00B388; /* Solid Green on hover */
+    color: #FFFFFF;
+    border-color: #00B388;
+}
+.import-btn, .add-btn {
+    background-color: #0056D2; /* Solid Royal Blue */
+    color: #FFFFFF;
+    border-color: #0056D2;
+}
+.import-btn:hover, .add-btn:hover {
+    background-color: #0F4C81; /* Navy Blue on hover */
+    border-color: #0F4C81;
+}
+
+/* --- Dropdowns --- */
+.dropdown {
+    position: relative;
+}
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 105%;
+    left: 0;
+    background: #FFFFFF;
+    border: 1px solid #e0e6ed;
+    border-radius: 6px;
+    z-index: 1000;
+    min-width: 200px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    padding: 5px 0;
+}
+.dropdown-menu a {
+    display: block;
+    padding: 8px 15px;
+    text-decoration: none;
+    font-size: 14px;
+    color: #343a40;
+}
+.dropdown-menu a:hover {
+    background: #F7F9FB;
+}
+.dropdown-menu.show {
+    display: block;
+}
+
+/* --- Main Data Table --- */
+.inventory-table {
+    width: 100%;
+    /* border-collapse: collapse; */
+    background-color: #FFFFFF;
+    border-radius: 8px;
+    border: 1px solid #EDEFF2;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    /* overflow: hidden; */
+    border-collapse: separate; /* Key fix: use 'separate' instead of collapse */
+    border-spacing: 0; /* Needed to avoid spacing between cells */
+
+}
+.inventory-table thead tr {
+    background-color: #E8F1FA; /* Secondary Light Blue */
+}
+.inventory-table th {
+    color: #0F4C81; /* Primary Navy Blue Text */
+    padding: 12px 15px;
+    text-align: left;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+.inventory-table th .btn { /* For filter buttons inside header */
+    color: #0F4C81 !important;
+    background: transparent;
+    border: none;
+    padding: 0;
+}
+.inventory-table tbody tr {
+    border-bottom: 1px solid #EDEFF2;
+}
+.inventory-table tbody tr:last-child {
+    border-bottom: none;
+}
+.inventory-table tbody tr:nth-of-type(even) {
+    background-color: #F7F9FB; /* Neutral Light Gray for even rows */
+}
+.inventory-table tbody tr:hover {
+    background-color: #f0f5ff; /* Light blue on hover */
+}
+.inventory-table td {
+    padding: 10px 15px; /* Refined, professional padding */
+    font-size: 14px;
+    color: #555;
+    vertical-align: middle;
+}
+
+/* Table Specific Cell Styling */
+.checkbox {
+    vertical-align: middle;
+}
+.image-container {
+    width: 45px;
+    height: 45px;
+    overflow: hidden;
+    border-radius: 8px; /* Squircle shape */
+}
+.image-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.image-placeholder {
+    width: 100%; height: 100%;
+    background-color: #e9ecef;
+    color: #adb5bd;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+/* Status Badge */
+.status-badge {
+    padding: 4px 10px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+.status-badge.active {
+    background-color: #d4f8ef;
+    color: #008765;
+}
+.status-badge.inactive {
+    background-color: #e9ecef;
+    color: #495057;
+}
+
+/* Action Icons */
+.actions a {
+    color: #6c757d;
+    text-decoration: none;
+    margin: 0 8px;
+    font-size: 16px;
+    transition: color 0.2s ease;
+}
+.actions a:hover {
+    color: #0056D2;
+}
+
+/* Special Row Colors */
+.low-stock, .due-pending-row {
+    background-color: #fffbe6 !important; /* Soft yellow for attention */
+}
+.low-stock:hover, .due-pending-row:hover {
+    background-color: #fff6cf !important;
+}
+
+/* --- Alerts & Modals --- */
+.alert {
+    padding: 12px 18px;
+    border-radius: 6px;
+    margin-bottom: 20px;
+    font-weight: 500;
+}
+.alert-success {
+    background-color: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+.delete-modal {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(46, 46, 46, 0.6);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+}
+.delete-modal.show-modal {
+    display: flex;
+}
+.delete-modal .modal-content {
+    background: white;
+    padding: 30px;
+    border-radius: 8px;
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+.delete-modal .modal-content p {
+    font-size: 16px;
+    margin: 0 0 25px 0;
+    color: #2E2E2E;
+}
+.delete-modal .modal-actions {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+.cancel-btn {
+    background-color: #f8f9fa;
+    border-color: #ced4da;
+    color: #343a40;
+}
+.cancel-btn:hover {
+    background-color: #e2e6ea;
+}
+.confirm-delete-btn {
+    background-color: #D9534F;
+    border-color: #D9534F;
+    color: white;
+}
+.confirm-delete-btn:hover {
+    background-color: #c9302c;
+}
+
+/* --- Mobile Responsiveness --- */
+@media (max-width: 768px) {
+    .inventory-container {
+        padding: 15px;
+    }
+    .top-bar {
+        justify-content: flex-start;
+    }
+    .inventory-table-wrapper { /* Add this class to a div around your tables if needed */
+        overflow-x: auto;
+    }
+    .inventory-table {
+        min-width: 800px;
+    }
+}

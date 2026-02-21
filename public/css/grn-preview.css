@@ -1,0 +1,88 @@
+/* ... (keep all existing styles at the top of the file) ... */
+
+/*
+================================================================================
+  START: NEW STYLES FOR GRN DOCUMENT PREVIEW
+================================================================================
+*/
+.grn-preview-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    color: #333;
+    
+}
+
+/* General cell styling with light borders and reduced height */
+.grn-preview-table td, 
+.grn-preview-table th {
+    padding: 8px 12px; /* Reduced padding for a tighter look */
+    border: 1px solid #e0e6ed; /* Very light gray border for all cells */
+    vertical-align: top;
+    text-align: left;
+}
+
+/* Main Title Row */
+.grn-preview-table .grn-title-cell {
+    font-size: 22px;
+    font-weight: bold;
+    text-align: center;
+    padding: 16px;
+    border: none; /* No border for the main title */
+    color: #0F4C81;
+    background-color: #E8F1FA;
+}
+
+/* Header & Footer Info Rows */
+.grn-preview-table .label-cell {
+    font-weight: 600;
+    width: 15%; /* Set a consistent width for labels */
+}
+.grn-preview-table .value-cell {
+    width: 35%;
+}
+
+/* Item Table Header */
+.grn-preview-table thead th {
+    background-color: #E8F1FA;
+    color: #0F4C81;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 12px;
+    border: 1px solid #e0e6ed; /* Keep border for header for structure */
+}
+
+/* Aligning numbers to the right in the item table */
+.grn-preview-table .text-center { text-align: center; }
+.grn-preview-table .text-right { text-align: right; }
+
+/* Item Row Styling */
+.grn-preview-table tbody td {
+    vertical-align: middle;
+}
+.grn-preview-table .item-name-cell strong {
+    display: block;
+    font-weight: 600;
+    color: #2E2E2E;
+}
+.grn-preview-table .item-name-cell span {
+    font-size: 12px;
+    color: #6c757d;
+}
+
+/* Total Row Styling */
+.grn-preview-table .total-row td {
+    font-weight: bold;
+    background-color: #F7F9FB;
+}
+
+/* Remarks Row */
+.grn-preview-table .remarks-label {
+    font-weight: 600;
+    vertical-align: top;
+}
+/*
+================================================================================
+  END: NEW STYLES FOR GRN DOCUMENT PREVIEW
+================================================================================
+*/

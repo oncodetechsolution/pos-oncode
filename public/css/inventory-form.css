@@ -1,0 +1,254 @@
+/* public/css/inventory-form.css */
+/* A professional, unified style for Inventory and Customer forms. */
+
+/* --- Main Page Container & Background --- */
+body {
+    background-color: #F7F9FB; /* Neutral Light Gray background */
+}
+.inventory-form-container {
+    max-width: 900px;
+    margin: 25px auto;
+    padding: 0 15px; /* Add horizontal padding for mobile */
+}
+
+/* --- Navigation Header --- */
+.navigation {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #e0e6ed;
+}
+
+.left-nav {
+    display: flex;
+    align-items: center;
+    font-size: 14px;
+    font-weight: 500;
+}
+.breadcrumb, .breadcrumb-separator, .current-item {
+    text-decoration: none;
+    color: #6c757d; /* Muted gray */
+}
+.breadcrumb {
+    color: #0056D2; /* Royal Blue for links */
+    transition: color 0.2s ease;
+}
+.breadcrumb:hover {
+    color: #0F4C81;
+}
+.breadcrumb-separator {
+    margin: 0 8px;
+}
+
+/* Header Action Buttons */
+.actions {
+    display: flex;
+    gap: 10px;
+}
+.actions .btn {
+    padding: 8px 20px;
+    font-size: 14px;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    border: 1px solid transparent;
+    transition: all 0.2s ease;
+}
+.cancel-btn {
+    background-color: #FFFFFF;
+    color: #495057;
+    border-color: #ced4da;
+}
+.cancel-btn:hover {
+    background-color: #f8f9fa;
+}
+.save-btn {
+    background-color: #00B388; /* Accent Emerald Green */
+    color: white;
+    border-color: #00B388;
+}
+.save-btn:hover {
+    background-color: #008f6c;
+    border-color: #008f6c;
+}
+
+/* --- Main Form Card --- */
+.inventory-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    background-color: #FFFFFF;
+    padding: 30px;
+    border-radius: 8px;
+    border: 1px solid #EDEFF2;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+/* --- General Form Elements --- */
+.inventory-form label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+    font-size: 13px;
+    color: #555;
+}
+.inventory-form label span {
+    color: #D9534F; /* Red for required asterisk */
+}
+.inventory-form input,
+.inventory-form select,
+.inventory-form textarea {
+    width: 100%;
+    padding: 9px 12px;
+    margin-bottom: 18px;
+    border: 1px solid #ced4da;
+    border-radius: 6px;
+    font-size: 14px;
+    box-sizing: border-box; /* Important for consistent sizing */
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.inventory-form input:focus,
+.inventory-form select:focus,
+.inventory-form textarea:focus {
+    border-color: #0056D2; /* Royal Blue on focus */
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(0, 86, 210, 0.15);
+}
+.inventory-form input[disabled] {
+    background-color: #e9ecef;
+    cursor: not-allowed;
+}
+
+/* --- Image Upload Box --- */
+.image-upload-box {
+    border: 2px dashed #ced4da;
+    border-radius: 8px;
+    padding: 20px;
+    text-align: center;
+    position: relative;
+    margin-bottom: 1.5rem;
+    cursor: pointer;
+    width: 100%;
+    min-height: 150px; /* Give it a minimum height */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: border-color 0.2s ease;
+}
+.image-upload-box:hover, .image-upload-box.highlight {
+    border-color: #0056D2;
+}
+.image-upload-box #preview-container {
+    width: 100%;
+    height: 100%;
+    max-height: 200px;
+}
+.image-upload-box .preview-img {
+    max-width: 80%;
+    max-height: 80%;
+    object-fit: fill;
+}
+.image-upload-box i {
+    font-size: 2rem;
+    color: #adb5bd;
+    margin-bottom: 10px;
+}
+.image-upload-box p {
+    margin: 0;
+    color: #6c757d;
+    font-size: 14px;
+    font-weight: 500;
+}
+.image-upload-box input[type="file"] {
+    position: absolute;
+    opacity: 0;
+    height: 100%;
+    width: 100%;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+}
+.alert-danger {
+    padding: 12px 18px;
+    border-radius: 6px;
+    margin-bottom: 20px;
+    font-weight: 500;
+    background-color: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c2c7;
+}
+.alert-danger ul {
+    margin: 0;
+    padding-left: 18px;
+}
+
+/* --- Mobile Responsiveness --- */
+@media (max-width: 768px) {
+    .inventory-form {
+        grid-template-columns: 1fr; /* Stack columns on mobile */
+        padding: 20px;
+        gap: 15px;
+    }
+    .navigation {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .actions {
+        justify-content: flex-end;
+    }
+}
+
+/* ✅ START: NEW STYLES FOR DYNAMIC PRICE FIELDS */
+.price-field-group {
+    margin-bottom: 18px;
+}
+
+.price-field-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px; /* Space between multiple price fields */
+}
+
+.price-field-wrapper:last-child {
+    margin-bottom: 0;
+}
+
+.price-field-wrapper input {
+    margin-bottom: 0; /* Remove default margin from input inside this wrapper */
+    flex-grow: 1; /* Allow input to take up available space */
+}
+
+.add-price-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 25px;
+    height: 25px;
+    min-width: 25px; /* Prevent shrinking */
+    background-color: #0056D2; /* Royal Blue */
+    color: white;
+    border: none;
+    border-radius: 50%;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.add-price-btn:hover {
+    background-color: #0F4C81;
+    transform: scale(1.05);
+}
+
+.add-price-btn i {
+    pointer-events: none; /* Ensure clicks are registered on the button */
+    font-size: 0.8rem;
+}
+/* ✅ END: NEW STYLES */
+

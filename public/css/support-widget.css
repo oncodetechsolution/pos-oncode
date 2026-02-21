@@ -1,0 +1,141 @@
+/* public/css/support-widget.css */
+
+/* --- Support Widget Container --- */
+/* This is now a modal, so we add a backdrop */
+.support-widget-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 1040;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease;
+}
+.support-widget-backdrop.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* The widget itself */
+.support-widget {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    width: 450px; /* A bit wider for a modal */
+    max-width: calc(100% - 40px);
+    background-color: #FFFFFF;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+    overflow: hidden;
+    z-index: 1050;
+    font-family: inherit;
+    
+    /* Animation */
+    opacity: 0;
+    visibility: hidden;
+    transform: translate(-50%, -50%) scale(0.95);
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+.support-widget-backdrop.active .support-widget {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, -50%) scale(1);
+}
+
+/* --- Widget Header --- */
+.support-header {
+    background-color: #0F4C81; /* Your Navy Blue */
+    color: #FFFFFF;
+    padding: 16px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.support-header h3 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+}
+.support-header .close-widget {
+    background: none;
+    border: none;
+    color: #FFFFFF;
+    font-size: 24px;
+    line-height: 1;
+    cursor: pointer;
+    opacity: 0.8;
+}
+
+/* --- Widget Body & Form --- */
+.support-body {
+    padding: 25px;
+}
+.form-group {
+    margin-bottom: 15px;
+}
+.form-group label {
+    display: block;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 5px;
+    font-size: 14px;
+}
+.form-group .form-control {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 15px;
+    box-sizing: border-box;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.form-group .form-control:focus {
+    outline: none;
+    border-color: #0056D2; /* Your Royal Blue */
+    box-shadow: 0 0 0 3px rgba(0, 86, 210, 0.15);
+}
+.form-group textarea.form-control {
+    resize: vertical;
+    min-height: 120px;
+}
+.btn-submit-support {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 6px;
+    background-color: #0056D2;
+    color: #FFFFFF;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+.btn-submit-support:hover {
+    background-color: #0F4C81;
+}
+.btn-submit-support:disabled {
+    background-color: #a0a0a0;
+    cursor: not-allowed;
+}
+
+/* Success Message State */
+.support-success {
+    text-align: center;
+    padding: 40px 20px;
+}
+.support-success .icon {
+    font-size: 48px;
+    color: #00B388; /* Accent Green */
+    margin-bottom: 15px;
+}
+.support-success h4 {
+    margin: 0 0 10px 0;
+    font-size: 20px;
+    color: #2E2E2E;
+}
+.support-success p {
+    margin: 0;
+    color: #555;
+}

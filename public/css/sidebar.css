@@ -1,0 +1,308 @@
+/* public/css/sidebar.css */
+
+:root {
+    --sidebar-bg: #0F4C81; /* Primary: Navy Blue */
+    /* --sidebar-hover-bg: #0056D2;  */
+    /* Primary: Royal Blue */
+    --sidebar-hover-bg: #bbd5f0; 
+    --sidebar-text-color: #FFFFFF; /* White for high contrast */
+    --sidebar-text-muted: #E8F1FA; /* Secondary: Light Blue for muted text */
+    --sidebar-accent: #FFFFFF; /* White for active icon */
+    --tooltip-bg: #2E2E2E; /* Text: Dark Charcoal */
+    --sidebar-expanded-width: 250px;
+    --sidebar-collapsed-width: 80px;
+}
+
+/* --- Main Sidebar Styling --- */
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    width: var(--sidebar-expanded-width);
+    background-color: var(--sidebar-bg);
+    color: var(--sidebar-text-color);
+    display: flex;
+    flex-direction: column;
+    transition: width 0.3s ease-in-out;
+    z-index: 1000;
+    border-right: 1px solid #e0e0e0;
+}
+
+/* --- Sidebar Header & Logo --- */
+.sidebar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 20px;
+    height: 80px;
+    flex-shrink: 0;
+    margin-bottom: 20px;
+    margin-top: 10px;
+}
+
+.sidebar-logo-container {
+    display: flex;
+    /* justify-content: flex-start; */
+    justify-content: center;
+    flex-grow: 1;
+}
+
+.logo-circle {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    background-color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 5px;
+    flex-shrink: 0;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.sidebar-logo {
+    max-width: 100%;
+    max-height: 100%;
+    border-radius: 50%;
+}
+
+/* --- Sidebar Toggle Button --- */
+
+.sidebar-toggle {
+    background: none;
+    border: none;
+    color: var(--sidebar-text-muted);
+    font-size: 18px;
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 50%;
+    transition: background-color 0.2s, transform 0.3s ease;
+    position: absolute; /* Position it relative to the header */
+    right: 15px;
+}
+
+.sidebar-toggle:hover {
+    background-color: var(--sidebar-hover-bg);
+    color: #fff;
+}
+
+/* --- Navigation Links --- */
+.nav-links {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 0 15px;
+}
+
+.nav-links::-webkit-scrollbar { width: 5px; }
+.nav-links::-webkit-scrollbar-thumb { background: var(--sidebar-hover-bg); border-radius: 10px; }
+
+.nav-links .nav-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.nav-links a, .nav-links .dropdown-toggle, .logout-button {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 12px;
+    color: var(--sidebar-text-muted);
+    text-decoration: none;
+    border-radius: 8px;
+    white-space: nowrap;
+    transition: all 0.2s ease;
+    position: relative;
+    border: none;
+    background: none;
+    width: 100%;
+    font-family: inherit;
+    font-size: 1rem;
+    text-align: left;
+    cursor: pointer;
+}
+
+.nav-links a:hover, .dropdown-toggle:hover, .logout-button:hover {
+    background-color: var(--sidebar-hover-bg);
+    /* color: var(--sidebar-text-color); */
+    color: #0F4C81;
+    font-weight: 500;
+}
+
+.nav-links a.active, .nav-dropdown.active > .dropdown-toggle {
+    background-color: var(--sidebar-hover-bg);
+    color: var(--sidebar-bg);
+    font-weight: 500;
+}
+
+.nav-links a.active i, .nav-dropdown.active > .dropdown-toggle i {
+    color: var(--sidebar-bg);
+}
+
+.nav-links i {
+    font-size: 18px;
+    width: 24px;
+    text-align: center;
+    flex-shrink: 0;
+    transition: color 0.2s ease;
+}
+
+/* --- Dropdown --- */
+
+.nav-dropdown .dropdown-content {
+    padding-left: 25px;
+    overflow: hidden;
+    max-height: 0; /* Hidden by default */
+    transition: max-height 0.3s ease-out; /* Smooth transition */
+}
+
+.nav-dropdown.open > .dropdown-content {
+    max-height: 500px; /* A large value to allow content to expand */
+}
+
+.nav-dropdown .dropdown-content a { padding-left: 15px; font-size: 0.9em; }
+
+/* --- Footer --- */
+.sidebar-footer {
+    padding-top: 15px;
+    border-top: 1px solid var(--sidebar-hover-bg);
+}
+
+.developed-by {
+    font-size: 0.75rem;
+    color: #95a5a6;
+    text-align: center;
+    padding: 15px 0 5px 0;
+    white-space: nowrap;
+    overflow: hidden;
+    
+}
+
+/* ======================================= */
+/* --- COLLAPSED STATE (ICON-ONLY VIEW) --- */
+/* ======================================= */
+
+.sidebar.collapsed {
+    width: var(--sidebar-collapsed-width);
+}
+
+.sidebar.collapsed .nav-text {
+    opacity: 0;
+    visibility: hidden;
+    width: 0;
+    transition: opacity 0.1s, visibility 0.1s;
+    
+}
+
+pre{
+    font-size: 0.5rem !important;
+}
+
+.sidebar.collapsed .sidebar-header {
+    justify-content: center;
+}
+
+.sidebar.collapsed .sidebar-toggle {
+    transform: rotate(180deg);
+    /* position: absolute;
+    top: 20px;
+    right: -15px;
+    background-color: var(--sidebar-bg);
+    border: 1px solid #e0e0e0;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1); */
+}
+
+.sidebar.collapsed .nav-links a,
+.sidebar.collapsed .nav-links .dropdown-toggle {
+    justify-content: center;
+    padding-left: 0;
+    padding-right: 0;
+}
+
+.sidebar.collapsed .developed-by {
+    opacity: 0;
+}
+
+/* Tooltip Styling */
+
+.sidebar.collapsed .nav-links a::after,
+.sidebar.collapsed .logout-button::after,
+/* ✅ BUG FIX: Apply tooltip to the dropdown button, NOT the whole container */
+.sidebar.collapsed .nav-dropdown > .dropdown-toggle::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    left: 100%;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: var(--tooltip-bg);
+    color: #fff;
+    padding: 6px 12px;
+    border-radius: 4px;
+    font-size: 14px;
+    white-space: nowrap;
+    z-index: 1001;
+    margin-left: 15px;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.2s ease;
+    pointer-events: none;
+}
+
+.sidebar.collapsed .nav-links a:hover::after,
+.sidebar.collapsed .nav-dropdown:hover::after,
+.sidebar.collapsed .logout-button:hover::after {
+    opacity: 1;
+    transition-delay: 0.2s;
+}
+
+
+/* ✅ BUG FIX: REMOVED the fly-out logic. The dropdown will now expand downwards. */
+.sidebar.collapsed .dropdown-content {
+    padding-left: 0; /* Remove extra padding for collapsed view */
+}
+
+.sidebar.collapsed .dropdown-content a {
+    justify-content: center;
+}
+
+/* Main Content Wrapper Styling */
+.main-content {
+    flex-grow: 1;
+    transition: margin-left 0.3s ease-in-out;
+    margin-left: var(--sidebar-expanded-width);
+    background-color: #F7F9FB; /* Neutral Background */
+}
+
+.sidebar.collapsed + .main-content {
+    margin-left: var(--sidebar-collapsed-width);
+}
+
+/* ================================================= */
+/* --- FIX: "Developed By" Link Hover Style Override --- */
+/* ================================================= */
+
+/* First, define the base style for the link to look like normal text */
+.developed-by-link,
+.developed-by-link:visited {
+    color: inherit; /* Inherit the grey text color from its parent */
+    text-decoration: none; /* Remove the default underline */
+}
+
+/* 
+  This is the crucial part. 
+  We create a more specific rule to override the general nav-link hover effect.
+*/
+.sidebar-footer .developed-by-link:hover {
+    /* --- Overrides --- */
+    background-color: transparent !important; /* KEY: Force the background to be transparent, removing the box */
+    font-weight: normal !important;          /* KEY: Prevent the text from becoming bold */
+    
+    /* --- Desired Styles --- */
+    color: var(--sidebar-text-color) !important; /* Change text color to white on hover */
+    text-decoration: underline;                  /* Add an underline on hover */
+}

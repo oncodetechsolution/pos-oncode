@@ -1,0 +1,141 @@
+/* public/admin/notifications.css */
+/* A professional, unified style for the Admin Notifications page. */
+
+/* --- Main Page Container & Background --- */
+body {
+    background-color: #F7F9FB; /* Neutral Light Gray background */
+}
+.notifications-container {
+    max-width: 900px;
+    margin: 25px auto;
+    padding: 0 15px;
+}
+
+/* --- Page Title --- */
+.page-title {
+    font-size: 24px;
+    font-weight: 700;
+    color: #2E2E2E; /* Dark Charcoal */
+    margin: 0 0 25px 0;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #e0e6ed;
+}
+
+/* --- Notifications List --- */
+.notifications-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+/* --- Individual Notification Card --- */
+.notification-card {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    background-color: #FFFFFF;
+    padding: 18px 20px; /* Refined padding */
+    border-radius: 8px;
+    border: 1px solid #EDEFF2;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.04);
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    border-left: 5px solid; /* Use left border for color accent */
+}
+
+.notification-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+}
+
+.notification-card .icon {
+    font-size: 18px;
+    color: #fff;
+    border-radius: 50%; /* Circular icon background */
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0; /* Prevent icon from shrinking */
+    margin-right: 0; /* Remove old margin */
+}
+
+.notification-card .message {
+    flex: 1;
+    font-size: 15px;
+    line-height: 1.5;
+    color: #495057;
+}
+/* Style the bolded tenant/subadmin name inside the message */
+.notification-card .message strong {
+    font-weight: 600;
+    color: #0F4C81; /* Navy Blue */
+}
+
+.notification-card .arrow {
+    font-size: 16px;
+    color: #adb5bd; /* Muted gray for the arrow */
+    transition: transform 0.2s ease;
+}
+.notification-card:hover .arrow {
+    transform: translateX(5px);
+}
+
+/* --- Notification Type Colors --- */
+/* Tenant Request (Needs attention) */
+.notification-card.tenant_request {
+    border-left-color: #f0ad4e; /* Professional Amber */
+}
+.notification-card.tenant_request .icon {
+    background-color: #f0ad4e;
+}
+
+/* Subadmin Created (Success/Info) */
+.notification-card.subadmin_created {
+    border-left-color: #00B388; /* Accent Green */
+}
+.notification-card.subadmin_created .icon {
+    background-color: #00B388;
+}
+
+/* Default/Fallback style for any other notification type */
+.notification-card:not(.tenant_request):not(.subadmin_created) {
+    border-left-color: #0056D2; /* Royal Blue */
+}
+.notification-card:not(.tenant_request):not(.subadmin_created) .icon {
+    background-color: #0056D2;
+}
+
+
+/* --- "No Notifications" Message --- */
+.no-notifications {
+    text-align: center;
+    color: #6c757d;
+    font-size: 16px;
+    margin-top: 40px;
+    padding: 30px;
+    background-color: #FFFFFF;
+    border-radius: 8px;
+    border: 1px dashed #e0e6ed;
+}
+
+/* --- Mobile Responsiveness --- */
+@media (max-width: 600px) {
+    .notifications-container {
+        padding: 15px;
+    }
+    .notification-card {
+        padding: 15px;
+        gap: 15px;
+    }
+    .notification-card .icon {
+        width: 40px;
+        height: 40px;
+        font-size: 16px;
+    }
+    .notification-card .message {
+        font-size: 14px;
+    }
+}

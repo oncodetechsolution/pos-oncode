@@ -1,0 +1,263 @@
+/* public/admin/tenants.css */
+/* A professional, unified style for the Admin Tenant Management page. */
+
+/* --- Main Page Container & Background --- */
+body {
+    background-color: #F7F9FB; /* Neutral Light Gray background */
+}
+.tenant-management-container {
+    max-width: 1200px; /* Wider container for more data */
+    margin: 25px auto;
+    padding: 0 15px;
+}
+
+/* --- Page Title --- */
+.page-title {
+    font-size: 24px;
+    font-weight: 700;
+    color: #2E2E2E; /* Dark Charcoal */
+    margin: 0 0 25px 0;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #e0e6ed;
+}
+
+/* --- Main Table Container Card --- */
+.tenant-table-container, .tenant-roles-table-container {
+    background-color: #FFFFFF;
+    padding: 25px 30px;
+    border-radius: 8px;
+    border: 1px solid #EDEFF2;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+    margin-bottom: 30px;
+}
+
+.section-title {
+    margin: 0 0 20px 0;
+    font-size: 18px;
+    font-weight: 600;
+    color: #2E2E2E;
+}
+
+/* --- Data Table Styling --- */
+.tenant-table, .tenant-roles-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+.tenant-table thead tr, .tenant-roles-table thead tr {
+    background-color: #E8F1FA; /* Secondary Light Blue */
+}
+.tenant-table th, .tenant-roles-table th {
+    color: #0F4C81; /* Primary Navy Blue Text */
+    padding: 12px 15px;
+    text-align: left;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+.tenant-table tbody tr, .tenant-roles-table tbody tr {
+    border-bottom: 1px solid #EDEFF2;
+}
+.tenant-table tbody tr:last-child, .tenant-roles-table tbody tr:last-child {
+    border-bottom: none;
+}
+/* Striped Rows */
+.tenant-table tbody tr:nth-of-type(even), .tenant-roles-table tbody tr:nth-of-type(even) {
+    background-color: #F7F9FB;
+}
+.tenant-table tbody tr:hover, .tenant-roles-table tbody tr:hover {
+    background-color: #f0f5ff; /* Light blue on hover */
+}
+.tenant-table td, .tenant-roles-table td {
+    padding: 12px 15px; /* Refined, professional padding */
+    font-size: 14px;
+    color: #555;
+    vertical-align: middle;
+}
+
+/* --- Status Badges --- */
+.badge {
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+.badge.active {
+    background-color: #d4f8ef; /* Light Green */
+    color: #008765; /* Dark Green */
+}
+.badge.suspended {
+    background-color: #fde8e7; /* Light Red */
+    color: #c9302c; /* Dark Red */
+}
+
+/* --- Action Buttons --- */
+.btn {
+    padding: 6px 14px !important;
+    font-size: 13px !important;
+    border: none !important;
+    border-radius: 6px !important;
+    cursor: pointer !important;
+    margin-right: 0 !important; /* Remove default margin */
+    font-weight: 600 !important;
+    text-decoration: none !important;
+    transition: all 0.2s ease !important;
+}
+.btn-view {
+    background-color: #0056D2; /* Royal Blue */
+    color: #fff;
+}
+.btn-view:hover {
+    background-color: #0F4C81;
+}
+.btn-danger {
+    background-color: #D9534F; /* Professional Red */
+    color: #fff;
+}
+.btn-danger:hover {
+    background-color: #c9302c;
+}
+.btn-success {
+    background-color: #00B388; /* Accent Green */
+    color: #fff;
+}
+.btn-success:hover {
+    background-color: #008f6c;
+}
+
+/*
+================================================================================
+  ✅ THE FIX FOR ACTION BUTTON ALIGNMENT
+================================================================================
+*/
+/* Target the LAST table cell (the Actions column) in each row of the tenant table */
+.tenant-table td:last-child {
+    display: flex;       /* Turn the cell into a flex container */
+    align-items: center; /* Vertically center the buttons */
+    gap: 8px;            /* Add a small space between the buttons */
+}
+/* Ensure the forms inside don't have extra margins */
+.tenant-table td:last-child form {
+    margin: 0;
+}
+/*
+================================================================================
+  END OF FIX
+================================================================================
+*/
+
+
+/* --- Mobile Responsiveness --- */
+@media (max-width: 768px) {
+    .tenant-management-container {
+        padding: 15px;
+    }
+    .tenant-table-container, .tenant-roles-table-container {
+        padding: 15px;
+        overflow-x: auto; /* Make table container scrollable */
+    }
+    .tenant-table, .tenant-roles-table {
+        min-width: 800px; /* Force table to have a minimum width */
+    }
+}
+
+/* public/css/admin/tenants.css */
+
+/* ... your existing styles ... */
+
+/* --- ✅ NEW STYLES --- */
+
+/* Plan Badge in Table */
+.plan-badge {
+    background-color: #e8f1fa;
+    color: #0056D2;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 600;
+}
+.plan-badge.none {
+    background-color: #f8f9fa;
+    color: #868e96;
+    border: 1px solid #dee2e6;
+}
+
+/* Action Cell & Icon Button */
+.action-cell {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.action-cell form {
+    margin: 0;
+}
+.btn-icon {
+    padding: 6px 10px;
+    background-color: #6c757d;
+    color: #fff;
+}
+.btn-icon:hover {
+    background-color: #5a6268;
+}
+
+/* Plan Management Modal */
+.plan-modal-overlay {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background-color: rgba(46, 46, 46, 0.6);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 1050;
+    opacity: 0;
+    transition: opacity 0.2s ease-in-out;
+}
+.plan-modal-overlay.active {
+    display: flex;
+    opacity: 1;
+}
+.plan-modal-content {
+    background-color: #FFFFFF;
+    border-radius: 8px;
+    width: 90%;
+    max-width: 500px;
+    transform: scale(0.95);
+    transition: transform 0.2s ease-in-out;
+    box-shadow: 0 5px 15px rgba(0,0,0,.5);
+}
+.plan-modal-overlay.active .plan-modal-content {
+    transform: scale(1);
+}
+.plan-modal-header {
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid #E8F1FA;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.plan-modal-header h3 { margin: 0; color: #0F4C81; font-size: 1.2rem; }
+.plan-modal-close { background: none; border: none; font-size: 1.75rem; cursor: pointer; color: #2E2E2E; padding: 0; line-height: 1; }
+.plan-modal-body { padding: 1.5rem; }
+.current-plan-info { margin-bottom: 1.5rem; font-size: 1rem; color: #2E2E2E; }
+.form-group { display: flex; flex-direction: column; }
+.form-group label { margin-bottom: 0.5rem; font-weight: 500; color: #2E2E2E; }
+.form-group select { width: 100%; padding: 0.75rem; border: 1px solid #ced4da; border-radius: 5px; font-size: 1rem; }
+.modal-note {
+    margin-top: 1.5rem;
+    padding: 0.75rem;
+    background-color: #e8f1fa;
+    border-left: 4px solid #0056D2;
+    font-size: 0.85rem;
+    color: #0F4C81;
+}
+.modal-note i { margin-right: 0.5rem; }
+.plan-modal-footer {
+    padding: 1rem 1.5rem;
+    border-top: 1px solid #E8F1FA;
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    background-color: #F7F9FB;
+}

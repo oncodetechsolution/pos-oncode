@@ -1,0 +1,342 @@
+/* public/css/history-styles.css */
+/* A professional, unified style for Billing and Purchase History pages. */
+
+/* --- Main Page Container & Background --- */
+body {
+    background-color: #F7F9FB; /* Neutral Light Gray background */
+}
+
+/* --- Main Card/Container for the history table --- */
+.history-main-card {
+    background-color: #FFFFFF;
+    padding: 25px 30px;
+    border-radius: 8px;
+    border: 1px solid #EDEFF2;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.04);
+}
+
+/*
+================================================================================
+  REVISED HEADER SECTION
+================================================================================
+*/
+.table-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+/* Search Container (Left Side) */
+.search-container {
+    position: relative;
+}
+.search-container input[type="text"] {
+    padding: 8px 12px 8px 35px; /* Refined, smaller padding */
+    border: 1px solid #ced4da;
+    border-radius: 6px;
+    outline: none;
+    width: 250px; /* Slightly smaller width */
+    font-size: 14px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.search-container input[type="text"]:focus {
+    border-color: #0056D2;
+    box-shadow: 0 0 0 3px rgba(0, 86, 210, 0.15);
+}
+.search-container::before {
+    content: "\f002";
+    font-family: "Font Awesome 5 Free";
+    font-weight: 900;
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #999;
+    font-size: 14px;
+}
+
+/* Filter Controls (Right Side) */
+.filter-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px; /* Tighter gap between elements */
+}
+.filter-container {
+    display: flex;
+    gap: 8px; /* Tighter gap */
+    align-items: center;
+}
+.filter-container label {
+    font-size: 13px;
+    font-weight: 500;
+    color: #555;
+    white-space: nowrap; /* Prevent label from wrapping */
+}
+.filter-container input[type="date"] {
+    padding: 7px; /* Refined padding */
+    border: 1px solid #ced4da;
+    border-radius: 6px;
+    font-size: 13px;
+}
+.filter-container .btn {
+    padding: 8px 15px; /* Refined padding */
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    font-weight: 600;
+    font-size: 13px; /* Smaller font size */
+    transition: opacity 0.2s ease;
+}
+/* Solid, vibrant button colors */
+.btn.btn-primary {
+    background-color: #0056D2; /* Solid Royal Blue */
+    color: white;
+}
+.btn.btn-primary:hover {
+    opacity: 0.85;
+}
+.btn.btn-secondary {
+    background-color: #6c757d; /* Solid Gray */
+    color: white;
+}
+.btn.btn-secondary:hover {
+    opacity: 0.85;
+}
+
+/* Delete Button */
+.delete-button {
+    background-color: red; /* Solid Professional Red */
+    color: white;
+    border: none;
+    padding: 8px 16px; /* Refined padding */
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 13px;
+    transition: opacity 0.2s ease;
+}
+.delete-button:hover {
+    opacity: 0.85;
+}
+
+/*
+================================================================================
+  REVISED TABS SECTION (Old Style)
+================================================================================
+*/
+.tabs {
+    display: flex;
+    gap: 0;
+    margin-bottom: 25px;
+    width: 100%;
+}
+.tab-btn {
+    padding: 12px 20px;
+    border: none;
+    background-color: #f0f2f5; /* Slightly muted background */
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 14px;
+    color: #555;
+    flex: 1; /* This makes them stretch to fill the width */
+    border-bottom: 3px solid transparent;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+.tab-btn:hover {
+    background-color: #e4e6eb;
+}
+.tab-btn.active {
+    border-bottom-color: #0056D2; /* Royal Blue indicator */
+    color: #0F4C81; /* Navy Blue text for active */
+    background-color: #FFFFFF; /* White background for active */
+}
+.tab-content {
+    display: none;
+}
+.tab-content.active {
+    display: block;
+}
+
+/* --- Main Data Table Styling (Unchanged) --- */
+.invoices-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+.invoices-table thead tr {
+    background-color: #E8F1FA;
+}
+.invoices-table th {
+    color: #0F4C81;
+    padding: 12px 15px;
+    text-align: left;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+.invoices-table th:first-child {
+    text-align: center;
+    width: 50px;
+}
+.invoices-table tbody tr {
+    border-bottom: 1px solid #EDEFF2;
+}
+.invoices-table tbody tr:nth-of-type(even) {
+    background-color: #F7F9FB;
+}
+.invoices-table tbody tr:hover {
+    background-color: #f0f5ff;
+}
+.invoices-table td {
+    padding: 14px 15px;
+    font-size: 14px;
+    color: #555;
+    vertical-align: middle;
+}
+.invoices-table td:first-child {
+    text-align: center;
+}
+.action-btn {
+    display: inline-block;
+    margin-right: 12px;
+    cursor: pointer;
+    font-size: 18px;
+    text-decoration: none;
+    transition: transform 0.2s ease;
+}
+.action-btn:hover {
+    transform: scale(1.15);
+}
+.edit-btn {
+    color: #0056D2;
+}
+/* ... (keep all your existing styles in this file) ... */
+
+/* ✅ Style Fix: Make the GRN edit button look like a link/icon */
+.edit-grn-payment-btn {
+    background: none;
+    border: none;
+    padding: 0;
+    /* The color, font-size, and cursor are inherited from the .action-btn class */
+}
+.view-btn {
+    color: #00B388;
+    font-weight: 600;
+    font-size: 14px;
+    text-decoration: none;
+}
+
+/* --- Delete Confirmation Modal (Unchanged) --- */
+.delete-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(46, 46, 46, 0.6);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+}
+.delete-modal.show-modal {
+    display: flex;
+}
+.delete-modal .modal-content {
+    background: white;
+    padding: 30px;
+    border-radius: 8px;
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+.delete-modal .modal-content p {
+    font-size: 16px;
+    margin: 0 0 25px 0;
+    color: #2E2E2E;
+}
+.delete-modal .modal-actions {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+.delete-modal .btn {
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid #ced4da;
+}
+.cancel-btn {
+    background-color: #f8f9fa;
+    color: #343a40;
+}
+.cancel-btn:hover {
+    background-color: #e2e6ea;
+}
+.confirm-delete-btn {
+    background-color: red;
+    color: white;
+    border-color: red;
+}
+.confirm-delete-btn:hover {
+    background-color: #c9302c;
+}
+
+/* --- Alert Box (Unchanged) --- */
+.alert-box {
+    display: none;
+    padding: 15px 20px;
+    border-radius: 6px;
+    margin-bottom: 20px;
+    font-weight: 500;
+}
+.alert-box.error {
+    background-color: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+.alert-box.success {
+    background-color: #d4edda;
+    color: #155724;
+    border-color: #c3e6cb;
+}
+
+/* --- Mobile Responsiveness --- */
+@media (max-width: 1100px) {
+    .table-header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 15px;
+    }
+    .filter-controls {
+        justify-content: space-between;
+    }
+}
+@media (max-width: 768px) {
+    .filter-controls {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 15px;
+    }
+    .filter-container {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .filter-container input, .filter-container .btn {
+        width: 100%;
+        box-sizing: border-box;
+    }
+    .history-main-card {
+        overflow-x: auto; /* Allow table to scroll horizontally */
+    }
+    .invoices-table {
+        min-width: 700px;
+    }
+}

@@ -1,0 +1,240 @@
+/* public/css/billing-preview.css */
+/* Professional styling for the ON-SCREEN invoice/purchase preview. */
+/* All rules are wrapped in @media screen to prevent them from affecting the print output. */
+
+@media screen {
+    /* --- Main Container & Background --- */
+    .history-container {
+        max-width: 900px; /* A standard A4-like width */
+        margin: 25px auto;
+        padding: 35px;
+        background-color: #FFFFFF; /* White paper background */
+        border: 1px solid #e0e6ed;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        border-radius: 8px;
+    }
+
+    /* --- Top Bar & Back Link --- */
+    /* .top-bar {
+        margin-bottom: 25px;
+    } */
+
+    .top-bar {
+        display: flex;                 /* Turns on Flexbox */
+        justify-content: space-between;/* Pushes children to opposite ends */
+        align-items: center;           /* Vertically aligns them in the middle */
+        margin-bottom: 25px;
+    }
+
+
+    .back-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 14px;
+        color: #0056D2; /* Royal Blue */
+        padding: 8px 12px;
+        border-radius: 6px;
+        transition: background-color 0.2s ease;
+    }
+
+    .back-link:hover {
+        background-color: #E8F1FA; /* Light Blue background on hover */
+    }
+
+    /* --- Header Section (Invoice/PO Details) --- */
+    .header-grid {
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 20px;
+        padding-bottom: 20px;
+        border-bottom: 2px solid #e0e6ed;
+        margin-bottom: 25px;
+    }
+
+    .left-info p,
+    .right-info p {
+        margin: 5px 0;
+        font-size: 14px;
+        color: #555;
+    }
+
+    .left-info p strong,
+    .right-info p strong {
+        color: #2E2E2E; /* Dark Charcoal for labels */
+        min-width: 90px; /* Align values */
+        display: inline-block;
+    }
+
+    /* --- Main Table Section --- */
+    .table-section {
+        margin-top: 25px;
+    }
+
+    .item-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 25px;
+    }
+
+    .item-table thead tr {
+        background-color: #E8F1FA; /* Secondary Light Blue */
+    }
+
+    .item-table th {
+        color: #0F4C81; /* Primary Navy Blue Text */
+        padding: 12px 15px;
+        text-align: left;
+        font-size: 13px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+    .item-table th:last-child {
+        text-align: right;
+    }
+
+    .item-table tbody tr {
+        border-bottom: 1px solid #EDEFF2;
+    }
+
+    .item-table tbody tr:nth-of-type(even) {
+        background-color: #F7F9FB; /* Neutral Light Gray for even rows */
+    }
+
+    .item-table td {
+        padding: 14px 15px;
+        font-size: 14px;
+        color: #555;
+        vertical-align: top;
+    }
+
+    .item-table td:last-child {
+        text-align: right;
+        font-weight: 500;
+        color: #2E2E2E;
+    }
+
+    .item-table td strong {
+        font-weight: 600;
+        color: #2E2E2E;
+        display: block;
+        margin-bottom: 3px;
+    }
+    .item-table td span {
+        font-size: 13px;
+        color: #6c757d;
+    }
+
+    /*
+    ================================================================================
+      FIXED SUMMARY BOX SECTION
+    ================================================================================
+    */
+    .summary-box {
+        margin-left: auto; /* Push to the right */
+        max-width: 350px; /* Constrain width */
+        font-size: 14px;
+    }
+
+    .summary-box p {
+        margin: 8px 0;
+        display: flex;
+        justify-content: space-between;
+        gap: 20px;
+    }
+    
+    .summary-box p strong {
+        color: #555;
+        font-weight: 500;
+        text-align: left; /* Ensure label is left-aligned */
+    }
+
+    /* This is the container for the value and the small text below it */
+    .summary-value {
+        text-align: right;
+    }
+    
+    .summary-box p small {
+        display: block; /* Make small text appear on a new line */
+        color: #888;
+        font-size: 12px;
+        margin-top: 4px;
+    }
+
+    .summary-box hr {
+        margin: 12px 0;
+        border: none;
+        border-top: 1px solid #e0e6ed;
+    }
+
+    /* Final Net Total line */
+    .summary-box p.net-total-line {
+        font-size: 18px;
+        font-weight: 700;
+        color: #0F4C81; /* Primary Navy Blue */
+        margin-top: 12px;
+    }
+    .summary-box p.net-total-line strong {
+        color: #0F4C81;
+        font-weight: 700;
+    }
+    /*
+    ================================================================================
+      END OF FIXED SUMMARY BOX SECTION
+    ================================================================================
+    */
+
+    /* --- Print Button --- */
+    .btn.print {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 20px;
+        font-size: 15px;
+        font-weight: 600;
+        border: 1px solid transparent;
+        border-radius: 6px;
+        cursor: pointer;
+        text-decoration: none;
+        justify-content: center;
+        transition: all 0.2s ease;
+        background-color: #00B388; /* Accent Emerald Green */
+        color: #FFFFFF;
+    }
+    .btn.print:hover {
+        background-color: #008f6c;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+
+    /* --- Helper classes for screen --- */
+    .print-only {
+        display: none;
+    }
+    
+    /* --- Mobile Responsiveness --- */
+    @media (max-width: 768px) {
+        .history-container {
+            margin: 15px;
+            padding: 20px;
+        }
+        .header-grid {
+            flex-direction: column;
+            gap: 10px;
+        }
+        .table-section {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+        .item-table {
+            min-width: 600px;
+        }
+        .summary-box {
+            max-width: none;
+            margin-left: 0;
+        }
+    }
+}

@@ -1,0 +1,165 @@
+/* public/css/transaction-statement.css */
+/* A professional, unified style for the on-screen Transaction Statement report. */
+/* All rules are wrapped in @media screen to prevent them from affecting the print output. */
+
+@media screen {
+    /* --- Main Page Container & Background --- */
+    body {
+        background-color: #F7F9FB; /* Neutral Light Gray background */
+    }
+
+    .statement-container {
+        max-width: 1100px;
+        margin: 25px auto;
+        padding: 25px 30px;
+        background-color: #FFFFFF;
+        border: 1px solid #EDEFF2;
+        border-radius: 8px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+    }
+
+    /*
+    ================================================================================
+      FIXED HEADER SECTION
+    ================================================================================
+    */
+    .statement-header {
+        display: flex;
+        flex-direction: column; /* This is the key fix: stacks title and filter bar */
+        align-items: stretch;    /* Ensures both take up the full width */
+        gap: 20px;
+        margin-bottom: 25px;
+        padding-bottom: 20px;
+        border-bottom: 1px solid #e0e6ed;
+    }
+
+    .statement-title {
+        font-size: 24px;
+        font-weight: 700;
+        color: #2E2E2E; /* Dark Charcoal */
+        margin: 0;
+        text-align: left; /* Ensure title is left-aligned */
+    }
+
+    /* This is the main container for ALL filters */
+    .filter-bar {
+        display: flex;
+        justify-content: space-between; /* Pushes left/right groups apart */
+        align-items: center;
+        gap: 20px;
+    }
+    
+    .filter-group {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+    
+    .filter-group label {
+        font-weight: 500;
+        font-size: 13px;
+        color: #555;
+        white-space: nowrap;
+    }
+
+    .filter-group input[type="date"],
+    .filter-group select {
+        padding: 6px 8px;
+        border: 1px solid #ced4da;
+        border-radius: 6px;
+        background-color: #fff;
+        font-size: 13px;
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .filter-group input[type="date"]:focus,
+    .filter-group select:focus {
+        outline: none;
+        border-color: #0056D2;
+        box-shadow: 0 0 0 3px rgba(0, 86, 210, 0.15);
+    }
+    
+    .filter-group .btn {
+        padding: 7px 14px;
+        border-radius: 6px;
+        border: none;
+        cursor: pointer;
+        font-weight: 600;
+        font-size: 13px;
+        text-decoration: none;
+        transition: opacity 0.2s ease;
+    }
+    .filter-group .btn[style*="#34495e"] {
+        background-color: #0056D2 !important; /* Royal Blue */
+    }
+    .filter-group .btn[style*="#6c757d"] {
+        background-color: #6c757d !important; /* Gray */
+    }
+    .filter-group .btn:hover {
+        opacity: 0.85;
+    }
+    /*
+    ================================================================================
+      END OF REVISED HEADER SECTION
+    ================================================================================
+    */
+
+    /* --- Main Statement Table (Unchanged) --- */
+    .statement-table { width: 100%; border-collapse: collapse; border: 1px solid #EDEFF2; border-radius: 8px; overflow: hidden; }
+    .statement-table thead tr { background-color: #E8F1FA; }
+    .statement-table th { color: #0F4C81; padding: 12px 15px; text-align: left; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+    .statement-table tbody tr:not(.period-header):not(.balance-row):not(.summary-row) { border-bottom: 1px solid #EDEFF2; }
+    .statement-table tbody tr:nth-of-type(even):not(.period-header):not(.balance-row):not(.summary-row) { background-color: #F7F9FB; }
+    .statement-table tbody tr:hover:not(.period-header):not(.balance-row):not(.summary-row) { background-color: #f0f5ff; }
+    .statement-table td { padding: 10px 15px; font-size: 14px; color: #555; vertical-align: middle; }
+    .period-header td { background-color: #343a40; color: #FFFFFF; font-weight: 600; font-size: 1.1em; padding: 10px 15px; }
+    .balance-row { background-color: #f8f9fa; font-weight: 600; }
+    .balance-row td { color: #2E2E2E; }
+    .summary-row { background-color: #f1f3f5; border-top: 1px solid #dee2e6; }
+    .summary-row td { font-weight: 500; }
+    .summary-row strong { color: #2E2E2E; }
+    .amount-col { text-align: right; font-family: 'Courier New', Courier, monospace; }
+
+    /* --- Floating Action Buttons (Unchanged) --- */
+    .report-actions { position: fixed; bottom: 30px; right: 30px; display: flex; gap: 15px; z-index: 1000; }
+    .action-btn { display: flex; align-items: center; justify-content: center; width: 50px; height: 50px; border-radius: 50%; color: white; font-size: 1.2em; text-decoration: none; box-shadow: 0 4px 12px rgba(0,0,0,0.2); transition: transform 0.2s ease, background-color 0.2s ease; }
+    .action-btn:hover { transform: translateY(-3px); }
+    .action-btn.csv { background-color: #00B388; }
+    .action-btn.csv:hover { background-color: #008f6c; }
+    .action-btn.print { background-color: #0056D2; }
+    .action-btn.print:hover { background-color: #0F4C81; }
+
+    /* --- Mobile Responsiveness (Updated) --- */
+    @media (max-width: 992px) {
+        .statement-header {
+            flex-direction: column;
+            align-items: stretch;
+        }
+        .filter-bar {
+            flex-direction: column;
+            align-items: stretch;
+        }
+    }
+    @media (max-width: 768px) {
+        .statement-container {
+            margin: 15px;
+            padding: 15px;
+        }
+        .filter-group {
+            flex-direction: column;
+            align-items: stretch;
+            padding: 10px;
+            border: 1px solid #EDEFF2;
+            border-radius: 6px;
+        }
+        .statement-table-wrapper {
+            overflow-x: auto;
+        }
+        .statement-table {
+            min-width: 700px;
+        }
+    }
+}
+.print-only {
+    display: none;
+}

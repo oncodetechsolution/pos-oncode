@@ -1,0 +1,464 @@
+/* public/css/dashboard.css */
+/* A professional, clean style for the billing system dashboard. */
+
+/* --- Main Dashboard Container --- */
+.dashboard-content {
+    /* Neutral Light Gray background to make cards stand out */
+    background-color: #F7F9FB;
+    padding: 25px 30px;
+    min-height: calc(100vh - 65px); /* Full height minus header */
+}
+
+.page-title {
+    font-size: 26px;
+    font-weight: 700;
+    margin-bottom: 25px;
+    /* Dark Charcoal for high-contrast text */
+    color: #2E2E2E;
+    letter-spacing: -0.5px;
+}
+
+/* --- Stats Cards Grid --- */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 25px;
+    margin-bottom: 30px;
+}
+
+.stat-card {
+    background-color: #FFFFFF;
+    padding: 25px;
+    border-radius: 8px;
+    /* Subtle, modern shadow */
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.04);
+    border: 1px solid #EDEFF2;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.07), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+/* Remove the old top border line */
+.stat-card::before {
+    display: none;
+}
+
+.stat-value {
+    font-size: 28px;
+    font-weight: 700;
+    color: #2E2E2E;
+    margin-bottom: 8px;
+}
+
+.stat-label {
+    color: #6c757d; /* Muted gray for labels */
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.stat-change {
+    font-size: 13px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.stat-change.positive {
+    /* Accent Emerald Green for success */
+    color: #00B388;
+}
+
+.stat-change.negative {
+    /* Professional red for negative change */
+    color: #D9534F;
+}
+
+.stat-change.neutral {
+    color: #6c757d;
+}
+
+/* Special styling for the "Go to Billing" card */
+.billing-navigate-card {
+    cursor: pointer;
+    border: 1px dashed #0F4C81;
+    background-color: #f7f9fb;
+}
+
+.billing-navigate-card .stat-value {
+    /* Primary Navy Blue for the icon */
+    color: #0F4C81;
+}
+
+/* --- Main Content Grid (Chart & Low Stock) --- */
+.content-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 25px;
+    margin-bottom: 30px;
+}
+
+/* Generic styling for sections within the grid */
+.chart-section,
+.low-stock-section,
+.transaction-section {
+    background-color: #FFFFFF;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.04);
+    border: 1px solid #EDEFF2;
+}
+
+.chart-title,
+.section-title {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 20px;
+    color: #2E2E2E;
+}
+
+/* --- Chart Section --- */
+/* .chart-container {
+    height: 300px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-around;
+    padding: 10px 0;
+    border-bottom: 1px solid #eef2f7;
+}
+
+.chart-bar {
+    width: 28px;
+    background-color: #0F4C81;
+    border-radius: 5px 5px 0 0;
+    transition: background-color 0.3s ease;
+}
+
+.chart-bar:hover {
+    background-color: #0056D2;
+}
+
+.chart-labels {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 10px;
+    font-size: 12px;
+    color: #6c757d;
+} 
+*/
+
+.chart-container {
+    height: 300px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-around;
+    padding: 10px 0;
+    border-bottom: 1px solid #eef2f7;
+}
+
+.chart-bar {
+    width: 28px;
+    background-color: #0F4C81; /* Solid Primary Navy Blue */
+    border-radius: 5px 5px 0 0;
+    
+    /* ✅ START: NEW ANIMATION & TRANSITION PROPERTIES */
+    position: relative; /* Needed for the tooltip pseudo-element */
+    transform-origin: bottom; /* Animation starts from the bottom */
+    animation: growBar 1s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    /* ✅ END: NEW ANIMATION & TRANSITION PROPERTIES */
+}
+
+/* ✅ NEW: Add a hover effect to lift the bar slightly */
+.chart-bar:hover {
+    background-color: #0056D2; /* Royal Blue on hover */
+    transform: scaleY(1.05); /* Make the bar slightly taller on hover */
+}
+
+/* ✅ NEW: Add a simple, clean tooltip on hover */
+.chart-bar:hover::before {
+    content: attr(title); /* Use the title attribute for the tooltip text */
+    position: absolute;
+    bottom: 105%; /* Position it above the bar */
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #2E2E2E; /* Dark Charcoal background */
+    color: white;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap; /* Prevent text from wrapping */
+    z-index: 10;
+}
+
+/* ✅ NEW: Define the keyframe animation for the bars */
+@keyframes growBar {
+    from {
+        transform: scaleY(0); /* Start with zero height */
+    }
+    to {
+        transform: scaleY(1); /* Animate to full height */
+    }
+}
+
+.chart-labels {
+    display: flex;
+    justify-content: space-around;
+    padding: 0 10px; /* Align labels with bars */
+    margin-top: 15px; /* More space for the 3D effect */
+    font-size: 12px;
+    color: #6c757d;
+}
+
+/* --- Low Stock Section --- */
+.stock-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 5px;
+    border-bottom: 1px solid #eef2f7; /* Lighter border */
+}
+
+.stock-item:last-child {
+    border-bottom: none;
+}
+
+.stock-info h4 {
+    font-size: 14px;
+    font-weight: 600;
+    color: #2E2E2E;
+    margin: 0 0 4px 0;
+}
+
+.stock-category {
+    font-size: 12px;
+    color: #6c757d;
+}
+
+.stock-quantity {
+    background-color: #FFF4E5; /* Light Orange/Amber */
+    color: #E65100; /* Dark Orange/Amber */
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+    min-width: 30px;
+    text-align: center;
+}
+
+/* --- Transaction Table Section --- */
+.transaction-section {
+    grid-column: 1 / -1; /* Make it span full width */
+}
+
+.transaction-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.transaction-table th,
+.transaction-table td {
+    padding: 10px 12px;
+    text-align: left;
+    border-bottom: 1px solid #eef2f7;
+    vertical-align: middle;
+}
+
+.transaction-table th {
+    /* Secondary Light Blue for header background */
+    background-color: #E8F1FA;
+    color: #0F4C81; /* Navy blue text for header */
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.transaction-table td {
+    color: #5a6a7b;
+    font-size: 14px;
+}
+
+.invoice-link {
+    color: #0056D2; /* Royal Blue for links */
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.invoice-link:hover {
+    text-decoration: underline;
+}
+
+/* Income vs Expense text colors */
+.text-success {
+    color: #00B388 !important;
+    font-weight: 600;
+}
+.text-danger {
+    color: #D9534F !important;
+    font-weight: 600;
+}
+
+/* Modern Status Badges */
+.status-badge {
+    padding: 5px 12px;
+    border-radius: 15px;
+    font-size: 12px;
+    font-weight: 600;
+    text-align: center;
+    display: inline-block;
+}
+
+.status-paid {
+    background-color: #d4f8ef; /* Light Green */
+    color: #008765; /* Dark Green */
+}
+
+.status-pending {
+    background-color: #FFF4E5; /* Light Orange/Amber */
+    color: #E65100; /* Dark Orange/Amber */
+}
+
+.status-overdue {
+    background-color: #fde8e7; /* Light Red */
+    color: #c9302c; /* Dark Red */
+}
+
+/* Fallback for any other status */
+.status-badge:not(.status-paid):not(.status-pending):not(.status-overdue) {
+    background-color: #e9ecef;
+    color: #495057;
+}
+
+/* --- View All Links --- */
+.view-all-link {
+    display: block;
+    text-align: center;
+    margin-top: 20px;
+    color: #0056D2; 
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    /* padding: 8px 16px; */
+    border-radius: 6px;
+    transition: background-color 0.2s ease;
+}
+
+/* .view-all-link {
+            display: block;
+            text-align: center;
+            margin-top: 15px;
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+        } */
+.view-all-link:hover {
+    background-color: #E8F1FA; /* Light Blue background on hover */
+}
+
+/* --- Responsive Design --- */
+@media (max-width: 992px) {
+    .content-grid {
+        grid-template-columns: 1fr; /* Stack chart and low stock on medium screens */
+    }
+}
+
+@media (max-width: 768px) {
+    .dashboard-content {
+        padding: 20px;
+    }
+    .stats-grid {
+        grid-template-columns: 1fr; /* Stack stat cards on small screens */
+    }
+    /* ✅ ADD THIS: Stack access cards on mobile */
+    .quick-access-grid {
+        grid-template-columns: 1fr;
+    }
+    .page-title {
+        font-size: 22px;
+    }
+}
+
+/* ✅ START: NEW STYLES FOR QUICK ACCESS CARDS */
+.quick-access-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Two equal columns */
+    gap: 25px;
+    margin-bottom: 30px; /* Space below the cards */
+}
+
+.access-card {
+    position: relative;
+    padding: 30px 25px;
+    border-radius: 12px;
+    color: white;
+    cursor: pointer;
+    overflow: hidden; /* Important for pseudo-elements */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.access-card:hover {
+    transform: translateY(-5px) scale(1.02); /* 3D pop effect */
+    box-shadow: 0 12px 20px rgba(0, 0, 0, 0.15);
+}
+
+.access-card-content {
+    position: relative; /* To stay above the background icon */
+    z-index: 2;
+}
+
+.access-card-title {
+    font-size: 24px;
+    font-weight: 700;
+    margin: 0 0 8px 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.access-card-description {
+    font-size: 14px;
+    opacity: 0.9;
+    margin: 0;
+}
+
+/* Background Icon for decoration */
+.access-card::after {
+    content: '';
+    font-family: "Font Awesome 5 Free"; /* Ensure you have Font Awesome loaded */
+    font-weight: 900;
+    position: absolute;
+    right: -20px;
+    bottom: -30px;
+    font-size: 100px;
+    opacity: 0.1;
+    z-index: 1;
+    transform: rotate(-15deg);
+    transition: transform 0.3s ease;
+}
+
+.access-card:hover::after {
+    transform: rotate(-5deg) scale(1.1);
+}
+
+/* Card-specific colors and icons */
+.sales-card {
+    background: linear-gradient(135deg, #00B388, #008f6c); /* Emerald Green gradient */
+}
+.sales-card::after {
+    content: '\f571'; /* Font Awesome icon for file-invoice-dollar */
+}
+
+.purchase-card {
+    background: linear-gradient(135deg, #0056D2, #0F4C81); /* Royal/Navy Blue gradient */
+}
+.purchase-card::after {
+    content: '\f07a'; /* Font Awesome icon for shopping-cart */
+}
+/* ✅ END: NEW STYLES */
+

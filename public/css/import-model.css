@@ -1,0 +1,264 @@
+/* public/css/import-modal.css */
+/* A professional, clean style for the Inventory Import Modal. */
+
+/* --- Modal Overlay & Container --- */
+.import-modal {
+    display: none; /* Hidden by default, JS will change this */
+    position: fixed;
+    z-index: 1050; /* Higher than other elements */
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow-y: auto;
+    background-color: rgba(46, 46, 46, 0.6); /* Dark Charcoal overlay */
+    padding: 30px 15px;
+
+    /* These are used to center the content window */
+    justify-content: center;
+    align-items: flex-start; /* Align to the top, allows scrolling */
+}
+
+/* When the .show class is added by JavaScript, it becomes visible. */
+.import-modal.show {
+    display: flex; /* This makes it visible and enables centering */
+}
+
+/* --- Modal Content Card --- */
+.import-modal-content {
+    background-color: #FFFFFF;
+    width: 95%;
+    max-width: 750px;
+    border-radius: 8px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.25);
+    position: relative;
+    animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- Modal Header & Close Button --- */
+.import-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 25px;
+    border-bottom: 1px solid #e0e6ed;
+}
+.import-modal-header h2 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
+    color: #2E2E2E;
+}
+.import-modal-close {
+    color: #888;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+    line-height: 1;
+    transition: color 0.2s ease;
+}
+.import-modal-close:hover {
+    color: #2E2E2E;
+}
+
+/* --- Step Styling --- */
+.import-step {
+    display: none;
+    padding: 25px;
+}
+.import-step.active {
+    display: block;
+}
+.import-step h4 {
+    font-size: 16px;
+    font-weight: 600;
+    color: #2E2E2E;
+    margin: 0 0 10px 0;
+}
+.import-step p {
+    font-size: 14px;
+    color: #555;
+    margin: 0 0 20px 0;
+    line-height: 1.5;
+}
+
+/* --- Step 1: File Upload Area --- */
+.file-upload-area {
+    border: 2px dashed #ced4da;
+    padding: 40px 20px;
+    text-align: center;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    background-color: #F7F9FB;
+    transition: border-color 0.2s ease;
+}
+.file-upload-area:hover {
+    border-color: #0056D2;
+}
+.file-upload-area p {
+    margin: 0 0 15px 0;
+    font-weight: 500;
+}
+.template-download-link {
+    display: block;
+    margin-top: 10px;
+    font-size: 13px;
+    text-align: center;
+}
+.template-download-link a {
+    color: #0056D2;
+    text-decoration: none;
+    font-weight: 500;
+}
+.template-download-link a:hover {
+    text-decoration: underline;
+}
+
+/* --- Step 2 & 3: Mapping & Preview Tables --- */
+.column-mapper, .preview-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    border: 1px solid #EDEFF2;
+    border-radius: 8px;
+    overflow: hidden; /* Important for border-radius on tables */
+}
+.column-mapper thead tr, .preview-table thead tr {
+    background-color: #E8F1FA; /* Secondary Light Blue */
+}
+.column-mapper th, .preview-table th {
+    color: #0F4C81; /* Primary Navy Blue Text */
+    padding: 12px 15px;
+    text-align: left;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+.column-mapper tbody tr, .preview-table tbody tr {
+    border-bottom: 1px solid #EDEFF2;
+}
+.column-mapper tbody tr:last-child, .preview-table tbody tr:last-child {
+    border-bottom: none;
+}
+.column-mapper tbody tr:nth-of-type(even), .preview-table tbody tr:nth-of-type(even) {
+    background-color: #F7F9FB; /* Neutral Light Gray for even rows */
+}
+.column-mapper td, .preview-table td {
+    padding: 10px 15px; /* Refined, professional padding */
+    font-size: 14px;
+    color: #555;
+    vertical-align: middle;
+}
+.column-mapper .required-field {
+    font-weight: 600;
+}
+.column-mapper .required-field::after {
+    content: ' *';
+    color: #D9534F; /* Red for required */
+}
+.column-mapper select {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid #ced4da;
+    border-radius: 6px;
+    font-size: 14px;
+    background-color: #FFFFFF;
+}
+.required-field-note {
+    float: right;
+    font-style: italic;
+    color: #6c757d;
+    font-size: 13px;
+}
+
+/* --- Modal Actions Footer --- */
+.import-actions {
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid #e0e6ed;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.import-actions .btn {
+    padding: 9px 18px;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+.import-actions .btn:disabled {
+    background-color: #e9ecef;
+    color: #adb5bd;
+    cursor: not-allowed;
+    border-color: #ced4da;
+}
+.import-actions .btn.btn-primary {
+    background-color: #0056D2;
+    color: #FFFFFF;
+}
+.import-actions .btn.btn-primary:hover:not(:disabled) {
+    background-color: #0F4C81;
+}
+.import-actions .btn.btn-secondary {
+    background-color: #FFFFFF;
+    color: #495057;
+    border-color: #ced4da;
+}
+.import-actions .btn.btn-secondary:hover {
+    background-color: #f8f9fa;
+}
+
+/* --- Feedback/Alert Messages --- */
+.import-feedback {
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 6px;
+    border: 1px solid transparent;
+    font-weight: 500;
+}
+.import-feedback.success {
+    color: #0f5132;
+    background-color: #d1e7dd;
+    border-color: #badbcc;
+}
+.import-feedback.error {
+    color: #842029;
+    background-color: #f8d7da;
+    border-color: #f5c2c7;
+}
+.import-feedback.info {
+    color: #055160;
+    background-color: #cff4fc;
+    border-color: #b6effb;
+}
+
+/* --- Mobile Responsiveness --- */
+@media (max-width: 600px) {
+    .import-modal-content {
+        padding: 15px;
+    }
+    .import-step {
+        padding: 15px;
+    }
+    .import-modal-header {
+        padding: 15px;
+    }
+    .import-actions {
+        flex-direction: column-reverse; /* Stack buttons on mobile */
+        gap: 10px;
+        align-items: stretch; /* Make buttons full width */
+    }
+    .import-actions .btn {
+        width: 100%;
+        justify-content: center;
+    }
+}

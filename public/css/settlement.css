@@ -1,0 +1,246 @@
+/* public/css/settlement.css */
+/* A professional, unified style for Customer and Supplier Settlement pages. */
+
+/* --- Main Page Container & Background --- */
+body {
+    background-color: #F7F9FB; /* Neutral Light Gray background */
+}
+.settlement-container {
+    max-width: 1100px;
+    margin: 25px auto;
+    padding: 0 15px;
+}
+
+/* --- Top Form Sections --- */
+.settlement-sections {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 25px;
+    margin-bottom: 30px;
+}
+
+/* Common Card Style for Forms */
+.left-form, .right-form {
+    background-color: #FFFFFF;
+    padding: 25px;
+    border-radius: 8px;
+    border: 1px solid #EDEFF2;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+/* Left Form: Customer/Supplier Selection */
+.left-form {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+.left-form label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    font-size: 14px;
+    color: #555;
+}
+.left-form select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #ced4da;
+    border-radius: 6px;
+    font-size: 14px;
+    margin-bottom: 15px;
+    box-sizing: border-box;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.left-form select:focus {
+    border-color: #0056D2;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(0, 86, 210, 0.15);
+}
+.left-form button {
+    padding: 10px 18px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 14px;
+    background-color: #0056D2; /* Royal Blue */
+    color: white;
+    transition: background-color 0.2s ease;
+}
+.left-form button:hover {
+    background-color: #0F4C81;
+}
+
+/* Right Form: Payment Details */
+.right-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+.right-form .info-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+}
+.right-form .info-row label {
+    font-weight: 600;
+    color: #555;
+}
+.right-form .info-row span {
+    font-weight: 500;
+    color: #2E2E2E;
+}
+#total-due-display {
+    font-weight: 700;
+    font-size: 16px;
+    color: #D9534F; /* Red for due amount */
+}
+.right-form .input-small {
+    padding: 8px 10px;
+    border: 1px solid #ced4da;
+    border-radius: 6px;
+    max-width: 150px;
+    text-align: right;
+    font-size: 14px;
+}
+.right-form .pay-btn-container {
+    margin-top: 10px;
+    text-align: right;
+}
+.right-form .pay-btn {
+    padding: 10px 25px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 14px;
+    background-color: #00B388; /* Accent Green */
+    color: white;
+    transition: background-color 0.2s ease;
+}
+.right-form .pay-btn:hover:not(:disabled) {
+    background-color: #008f6c;
+}
+.right-form .pay-btn:disabled {
+    background-color: #e9ecef;
+    color: #adb5bd;
+    cursor: not-allowed;
+}
+
+/* Toggle Switch */
+.toggle-switch {
+    position: relative;
+    display: inline-block;
+    width: 40px;
+    height: 22px;
+}
+.toggle-switch input { display: none; }
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-color: #ccc;
+    transition: .4s;
+    border-radius: 22px;
+}
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 16px; width: 16px;
+    left: 3px; bottom: 3px;
+    background-color: white;
+    transition: .4s;
+    border-radius: 50%;
+}
+input:checked + .slider {
+    background-color: #0056D2;
+}
+input:checked + .slider:before {
+    transform: translateX(18px);
+}
+
+/* --- Due Table Styling --- */
+.due-table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #FFFFFF;
+    border-radius: 8px;
+    border: 1px solid #EDEFF2;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+}
+.due-table thead tr {
+    background-color: #E8F1FA; /* Secondary Light Blue */
+}
+.due-table th {
+    color: #0F4C81; /* Primary Navy Blue Text */
+    padding: 12px 15px;
+    text-align: left;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+.due-table th:first-child, .due-table td:first-child {
+    text-align: center;
+    width: 50px;
+}
+.due-table tbody tr {
+    border-bottom: 1px solid #EDEFF2;
+}
+.due-table tbody tr:last-child {
+    border-bottom: none;
+}
+.due-table tbody tr:nth-of-type(even) {
+    background-color: #F7F9FB; /* Neutral Light Gray for even rows */
+}
+.due-table tbody tr:hover {
+    background-color: #f0f5ff; /* Light blue on hover */
+}
+.due-table td {
+    padding: 12px 15px; /* Refined, professional padding */
+    font-size: 14px;
+    color: #555;
+    vertical-align: middle;
+}
+
+/* --- Alerts & Messages --- */
+.alert {
+    padding: 12px 18px;
+    border-radius: 6px;
+    margin-bottom: 20px;
+    font-weight: 500;
+}
+.alert-success {
+    background-color: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+.alert-danger {
+    background-color: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c2c7;
+}
+.no-dues-message {
+    text-align: center;
+    padding: 40px;
+    background-color: #FFFFFF;
+    border-radius: 8px;
+    border: 1px solid #EDEFF2;
+    color: #6c757d;
+    font-weight: 500;
+}
+
+/* --- Mobile Responsiveness --- */
+@media (max-width: 768px) {
+    .settlement-sections {
+        grid-template-columns: 1fr; /* Stack forms on mobile */
+    }
+    .settlement-container-wrapper { /* Add this class to a div around your table */
+        overflow-x: auto;
+    }
+    .due-table {
+        min-width: 700px;
+    }
+}

@@ -1,0 +1,370 @@
+/* public/css/procurement.css */
+
+/* --- Tab Navigation --- */
+.procurement-tabs {
+    display: flex;
+    gap: 5px;
+    border-bottom: 2px solid #e0e6ed;
+    margin-bottom: 25px;
+}
+
+.tab-link {
+    padding: 12px 25px;
+    font-size: 16px;
+    font-weight: 600;
+    color: #6c757d; /* Muted color for inactive tabs */
+    text-decoration: none;
+    border-radius: 8px 8px 0 0;
+    border: 2px solid transparent;
+    border-bottom: none;
+    position: relative;
+    bottom: -2px; /* Align with the container's bottom border */
+    transition: all 0.2s ease-in-out;
+}
+
+.tab-link:hover {
+    background-color: #E8F1FA;
+    color: #0F4C81;
+}
+
+.tab-link.active {
+    color: #0F4C81; /* Primary Navy Blue for active tab */
+    border-color: #e0e6ed;
+    background-color: #FFFFFF;
+}
+
+/* --- General List Page Styles (for PO & GRN lists) --- */
+.list-page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.list-page-header h2 {
+    margin: 0;
+    color: #2E2E2E;
+    font-size: 22px;
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #FFFFFF;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+.data-table th, .data-table td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid #EDEFF2;
+}
+
+.data-table th {
+    background-color: #F7F9FB;
+    font-weight: 600;
+    font-size: 13px;
+    text-transform: uppercase;
+    color: #6c757d;
+}
+
+.data-table tbody tr:hover {
+    background-color: #E8F1FA;
+}
+
+.status-badge {
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: capitalize;
+}
+.status-pending { background-color: #fff3cd; color: #856404; }
+.status-completed { background-color: #d4edda; color: #155724; }
+.status-partially-received { background-color: #d1ecf1; color: #0c5460; }
+
+/* --- GRN Create Page Specific Styles --- */
+.grn-po-selection {
+    padding: 20px;
+    background-color: #F7F9FB;
+    border: 1px solid #EDEFF2;
+    border-radius: 8px;
+    margin-bottom: 30px;
+}
+
+.grn-po-details {
+    display: none; /* Hidden by default, shown with JS */
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px dashed #ced4da;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+}
+.detail-item { font-size: 14px; }
+.detail-item strong { color: #555; display: block; margin-bottom: 4px; }
+
+.grn-items-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+.grn-items-table th, .grn-items-table td {
+    padding: 12px;
+    border: 1px solid #EDEFF2;
+}
+.grn-items-table th { background-color: #E8F1FA; color: #0F4C81; }
+.grn-items-table .qty-received-input {
+    width: 80px;
+    padding: 8px;
+    text-align: center;
+    border: 1px solid #ced4da;
+    border-radius: 6px;
+}
+.grn-items-table .qty-received-input:focus {
+    border-color: #0056D2;
+    box-shadow: 0 0 0 3px rgba(0, 86, 210, 0.15);
+    outline: none;
+}
+
+/* --- START: ENHANCED GRN PAGE STYLES --- */
+
+/* 1. Style the "Items Received" header */
+.grn-items-header {
+    font-size: 1.1rem; /* Reduced font size */
+    font-weight: 600;  /* Bolded */
+    color: #2E2E2E;
+    margin-bottom: 15px;
+    margin-top: 10px;
+}
+
+/* 2. Redesigned GRN Items Table */
+.grn-items-table {
+    width: 100%;
+    border-collapse: separate; /* Use separate for rounded corners */
+    border-spacing: 0;
+    margin-top: 0;
+    font-size: 14px; /* Slightly smaller font for compactness */
+}
+
+.grn-items-table th, .grn-items-table td {
+    padding: 10px 12px; /* Tighter padding */
+    border-bottom: 1px solid #EDEFF2;
+    text-align: left;
+    vertical-align: middle;
+}
+
+.grn-items-table th {
+    background-color: #E8F1FA;
+    color: #0F4C81;
+    font-weight: 600;
+    font-size: 12px;
+    text-transform: uppercase;
+}
+
+/* Rounded corners for the table header */
+.grn-items-table th:first-child { border-radius: 6px 0 0 6px; }
+.grn-items-table th:last-child { border-radius: 0 6px 6px 0; }
+
+.grn-items-table tbody tr:hover {
+    background-color: #f8f9fa;
+}
+
+/* Specific column widths for a professional layout */
+.grn-items-table .col-product { width: 30%; }
+.grn-items-table .col-qty { text-align: center; }
+.grn-items-table .col-financial { text-align: right; }
+.grn-items-table .col-comments { width: 25%; }
+
+/* Input field styling inside the table */
+.grn-items-table .qty-received-input,
+.grn-items-table .item-comment-input {
+    width: 100%;
+    padding: 6px 8px;
+    font-size: 14px;
+    border: 1px solid #ced4da;
+    border-radius: 4px;
+    box-sizing: border-box; /* Important for 100% width to work correctly */
+}
+.grn-items-table .qty-received-input {
+    text-align: center;
+    max-width: 70px; /* Constrain width of number input */
+}
+
+.grn-items-table .qty-received-input:focus,
+.grn-items-table .item-comment-input:focus {
+    border-color: #0056D2;
+    box-shadow: 0 0 0 2px rgba(0, 86, 210, 0.15);
+    outline: none;
+}
+
+/* 3. GRN Total Section */
+.grn-summary {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 20px;
+}
+.grn-total-box {
+    width: 100%;
+    max-width: 350px;
+    background-color: #F7F9FB;
+    border: 1px solid #EDEFF2;
+    border-radius: 8px;
+    padding: 15px;
+}
+.grn-total-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 15px;
+    padding: 8px 0;
+}
+.grn-total-row:not(:last-child) {
+    border-bottom: 1px solid #e0e6ed;
+}
+.grn-total-row strong {
+    font-weight: 600;
+    color: #555;
+}
+.grn-grand-total {
+    font-weight: 700;
+    font-size: 1.2rem;
+    color: #0F4C81;
+}
+
+/* public/css/procurement.css */
+
+/* ... (keep all existing styles) ... */
+
+
+/* --- START: NEW STYLES FOR PENDING PO TABLE --- */
+
+.pending-po-section {
+    margin-top: 40px;
+    padding-top: 25px;
+    border-top: 1px solid #e0e6ed;
+}
+
+.pending-po-section h3 {
+    font-size: 1.25rem;
+    color: #2E2E2E;
+    margin-bottom: 20px;
+}
+
+/* Reusing history table styles for consistency */
+.pending-po-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.pending-po-table thead tr {
+    background-color: #E8F1FA;
+}
+
+.pending-po-table th {
+    color: #0F4C81;
+    padding: 12px 15px;
+    text-align: left;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.pending-po-table tbody tr {
+    border-bottom: 1px solid #EDEFF2;
+}
+
+.pending-po-table tbody tr:hover {
+    background-color: #f0f5ff;
+}
+
+.pending-po-table td {
+    padding: 14px 15px;
+    font-size: 14px;
+    color: #555;
+    vertical-align: middle;
+}
+
+.pending-po-table .po-link {
+    font-weight: 600;
+    color: #0056D2;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.pending-po-table .po-link:hover {
+    text-decoration: underline;
+}
+
+
+/* ... (keep all existing styles) ... */
+
+/* --- START: NEW STYLES FOR SUB-TABS and BUTTONS --- */
+
+.sub-tabs {
+    display: flex;
+    gap: 5px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #e0e6ed;
+}
+
+.sub-tab-btn {
+    background: none;
+    border: none;
+    padding: 10px 15px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #6c757d;
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    transition: all 0.2s ease-in-out;
+}
+
+.sub-tab-btn:hover {
+    color: #0F4C81;
+}
+
+.sub-tab-btn.active {
+    color: #0F4C81;
+    border-bottom-color: #0056D2;
+}
+
+.sub-tab-content {
+    display: none;
+}
+
+.sub-tab-content.active {
+    display: block;
+}
+
+/* Secondary button style for "Save as Draft" */
+.btn.secondary {
+    background-color: #6c757d;
+    color: #fff;
+    border: 1px solid #6c757d;
+}
+.btn.secondary:hover {
+    background-color: #5a6268;
+    border-color: #545b62;
+}
+
+/* Return button style */
+.action-btn.return-btn {
+    color: #dc3545; /* Red color for returns */
+    font-weight: bold;
+    font-size: 1.2rem;
+    margin-left: 1rem;
+}
+.action-btn.return-btn:hover {
+    color: #c82333;
+}
+
+/* Add this new style to your existing procurement.css file */
+
+/* Style for the disabled edit button on the procurement history page */
+.action-btn.edit-btn-disabled {
+  color: #999; /* A muted grey color */
+  cursor: not-allowed; /* Shows a 'not allowed' cursor on hover */
+  opacity: 0.6; /* Makes it look faded */
+}

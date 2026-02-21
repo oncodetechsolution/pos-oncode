@@ -1,0 +1,133 @@
+/* public/css/print-report.css */
+/* Generic Stylesheet for Professional A4 Report Printing */
+
+.print-only {
+    display: none;
+}
+
+@media print {
+    /*
+    ================================================================================
+      CRITICAL PRINT RESET (FIXES SIDEBAR MARGIN ISSUE)
+    ================================================================================
+    */
+    /* Hide all elements that shouldn't be printed */
+    .screen-only, .header, .sidebar, .footer, .report-actions, .pagination-container, .filter-bar, .no-print {
+        display: none !important;
+    }
+
+    /* Show the print-specific container */
+    .print-only {
+        display: block !important;
+    }
+    
+    /* Reset the main layout containers for printing */
+    .main-content, .statement-container {
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        box-shadow: none !important;
+        border: none !important;
+        background-color: #fff !important;
+    }
+    /*
+    ================================================================================
+      END OF CRITICAL FIX
+    ================================================================================
+    */
+
+    @page {
+        size: A4 portrait;
+        margin: 0.75in;
+    }
+
+    body {
+        background-color: #fff;
+        font-size: 10pt;
+        color: #000;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        font-family: 'Consolas', 'Courier New', monospace;
+    }
+
+    /* Print Header Styling (from the partial) */
+    .print-report-header {
+        text-align: center;
+        margin-bottom: 20px;
+        border-bottom: 2px solid #333;
+        padding-bottom: 15px;
+    }
+    .logo-wrapper {
+        margin-bottom: 10px;
+    }
+    .shop-logo, .logo {
+        max-height: 70px;
+        max-width: 200px;
+        height: auto;
+    }
+    .shop-details h1 {
+        font-size: 1.5em;
+        font-weight: bold;
+        margin: 0;
+    }
+    .shop-details p {
+        font-size: 0.9em;
+        margin: 4px 0 0 0;
+        color: #555;
+    }
+
+    /* --- Table Styling for Print --- */
+    .report-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 9pt;
+    }
+
+    .report-table th {
+        background-color: #333 !important;
+        color: #fff !important;
+        font-weight: bold;
+    }
+    
+    .report-table th, .report-table td {
+        padding: 5px 7px;
+        text-align: left;
+        border-bottom: 1px solid #e6e6e6; 
+    }
+
+    .report-table tbody tr:last-child td {
+        border-bottom: none;
+    }
+
+    .report-table a {
+        text-decoration: none;
+        color: #333;
+    }
+
+    /* --- Specific Styles for Transaction Statement Print View --- */
+    .print-only .report-table .period-header td {
+        background-color: #343a40 !important;
+        color: #fff !important;
+        font-weight: bold;
+        text-align: left;
+        font-size: 1.1em;
+        padding: 8px;
+    }
+    
+    .print-only .report-table .balance-row {
+        background-color: #e9ecef !important;
+        font-weight: bold;
+    }
+    
+    .print-only .report-table .summary-row {
+        background-color: #f8f9fa !important;
+        border-top: 1px solid #dee2e6;
+    }
+
+    .print-only .report-table td.amount-col,
+    .print-only .report-table th.amount-col {
+        text-align: right;
+        font-family: 'Courier New', Courier, monospace;
+    }
+}
